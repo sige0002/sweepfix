@@ -1,0 +1,50 @@
+{
+  "name": "sweepfix",
+  "version": "0.1.0",
+  "description": "Find between-waypoint robot collisions and patch joint paths in the browser or Node.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node tools/build.js",
+    "dev": "npm run build && node tools/serve.js",
+    "preview": "node tools/serve.js",
+    "check": "npm test && node tools/check-mesh.js && npm run build",
+    "format": "prettier --check src/*.js src/*.css index.html tools/*.js tests/*.js bin/*.js"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "@mediapipe/tasks-vision": "^1.5.0"
+  },
+  "bin": {
+    "sweepfix": "./bin/sweepfix.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "examples/openarm",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sige0002/sweepfix.git"
+  },
+  "keywords": [
+    "urdf",
+    "robotics",
+    "collision-detection",
+    "openarm",
+    "physical-ai",
+    "trajectory-optimization"
+  ]
+}

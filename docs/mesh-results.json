@@ -1,0 +1,206 @@
+{
+  "libraries": {
+    "coal": "3.0.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "geometry": {
+    "upstreamRevision": "1717c4fa8948cb8156fb1eea48307f5634a269e2",
+    "assetsSha256": "14cc5061922133143ecbba2cb5d1ac4af654f839ca89525cf8d91dd9f8c41f4d",
+    "distinctStls": 16,
+    "meshInstances": 26,
+    "mirroredInstances": 8,
+    "triangles": 24648,
+    "minVertexSlackMeters": 1.94462e-7,
+    "checkedPairs": 229,
+    "ignoredLinkPairs": 51
+  },
+  "run": {
+    "options": {
+      "margin": 0.005,
+      "maxDelta": 0.5,
+      "respectVelocity": true
+    },
+    "duration": 1.5,
+    "samplesPerSegment": 65,
+    "summary": {
+      "cross": {
+        "paths": 67,
+        "hit": 67,
+        "repaired": 67,
+        "failed": 0,
+        "clear": 0
+      },
+      "torso": {
+        "paths": 181,
+        "hit": 181,
+        "repaired": 181,
+        "failed": 0,
+        "clear": 0
+      }
+    },
+    "inputSha256": "62f7e0a84cf0df379b28c5bdf37afa66ae8468eb97ec2894736ea8f2dc4dda4a",
+    "modelSha256": "41ec12a1ea4e73525c6879848af4048345ed8cd19d8056e53c8a8070d513d89e",
+    "pathSha256": "ea99641377d37c56f72444055ea3aeb7ac8f7a6b4301b5ac337c3d4c7fa356eb"
+  },
+  "results": {
+    "cross": {
+      "original": {
+        "paths": 67,
+        "meshHitPaths": 67,
+        "capsuleHitPaths": 67,
+        "meshMarginPaths": 67,
+        "capsuleMarginPaths": 67,
+        "meshEndpointHits": 0,
+        "capsuleEndpointHits": 0,
+        "samples": 4355,
+        "meshHits": 1476,
+        "capsuleHits": 2167,
+        "capsuleOnly": 691,
+        "meshOnly": 0,
+        "meshWithinMargin": 1613,
+        "capsuleWithinMargin": 2299,
+        "capsuleOnlyAtMargin": 686,
+        "meshOnlyAtMargin": 0
+      },
+      "repaired": {
+        "paths": 67,
+        "meshHitPaths": 0,
+        "capsuleHitPaths": 0,
+        "meshMarginPaths": 0,
+        "capsuleMarginPaths": 0,
+        "meshEndpointHits": 0,
+        "capsuleEndpointHits": 0,
+        "samples": 8643,
+        "meshHits": 0,
+        "capsuleHits": 0,
+        "capsuleOnly": 0,
+        "meshOnly": 0,
+        "meshWithinMargin": 0,
+        "capsuleWithinMargin": 0,
+        "capsuleOnlyAtMargin": 0,
+        "meshOnlyAtMargin": 0
+      }
+    },
+    "torso": {
+      "original": {
+        "paths": 181,
+        "meshHitPaths": 181,
+        "capsuleHitPaths": 181,
+        "meshMarginPaths": 181,
+        "capsuleMarginPaths": 181,
+        "meshEndpointHits": 0,
+        "capsuleEndpointHits": 0,
+        "samples": 11765,
+        "meshHits": 4225,
+        "capsuleHits": 5304,
+        "capsuleOnly": 1079,
+        "meshOnly": 0,
+        "meshWithinMargin": 4567,
+        "capsuleWithinMargin": 5662,
+        "capsuleOnlyAtMargin": 1095,
+        "meshOnlyAtMargin": 0
+      },
+      "repaired": {
+        "paths": 181,
+        "meshHitPaths": 0,
+        "capsuleHitPaths": 0,
+        "meshMarginPaths": 0,
+        "capsuleMarginPaths": 0,
+        "meshEndpointHits": 0,
+        "capsuleEndpointHits": 0,
+        "samples": 23669,
+        "meshHits": 0,
+        "capsuleHits": 0,
+        "capsuleOnly": 0,
+        "meshOnly": 0,
+        "meshWithinMargin": 0,
+        "capsuleWithinMargin": 0,
+        "capsuleOnlyAtMargin": 0,
+        "meshOnlyAtMargin": 0
+      }
+    },
+    "all": {
+      "original": {
+        "paths": 248,
+        "meshHitPaths": 248,
+        "capsuleHitPaths": 248,
+        "meshMarginPaths": 248,
+        "capsuleMarginPaths": 248,
+        "meshEndpointHits": 0,
+        "capsuleEndpointHits": 0,
+        "samples": 16120,
+        "meshHits": 5701,
+        "capsuleHits": 7471,
+        "capsuleOnly": 1770,
+        "meshOnly": 0,
+        "meshWithinMargin": 6180,
+        "capsuleWithinMargin": 7961,
+        "capsuleOnlyAtMargin": 1781,
+        "meshOnlyAtMargin": 0
+      },
+      "repaired": {
+        "paths": 248,
+        "meshHitPaths": 0,
+        "capsuleHitPaths": 0,
+        "meshMarginPaths": 0,
+        "capsuleMarginPaths": 0,
+        "meshEndpointHits": 0,
+        "capsuleEndpointHits": 0,
+        "samples": 32312,
+        "meshHits": 0,
+        "capsuleHits": 0,
+        "capsuleOnly": 0,
+        "meshOnly": 0,
+        "meshWithinMargin": 0,
+        "capsuleWithinMargin": 0,
+        "capsuleOnlyAtMargin": 0,
+        "meshOnlyAtMargin": 0
+      }
+    }
+  },
+  "caseDetails": {
+    "cross": {
+      "midpointMisses": {
+        "8": {
+          "capsuleGapMeters": -0.038572365,
+          "meshHitIndices": [
+            17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+          ]
+        },
+        "19": {
+          "capsuleGapMeters": -0.037766342,
+          "meshHitIndices": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+        },
+        "45": {
+          "capsuleGapMeters": -0.046083251,
+          "meshHitIndices": [
+            17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 49, 50,
+            51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61
+          ]
+        },
+        "53": {
+          "capsuleGapMeters": -0.036757577,
+          "meshHitIndices": [28, 29, 30]
+        }
+      },
+      "unrepaired": [],
+      "insertedKnots": {
+        "1": 67
+      }
+    },
+    "torso": {
+      "midpointMisses": {},
+      "unrepaired": [],
+      "insertedKnots": {
+        "1": 176,
+        "2": 5
+      }
+    }
+  },
+  "repairedExtrema": {
+    "maxChangeRadians": 0.5,
+    "maxVelocityFraction": 1.0,
+    "minLowerBoundMeters": 0.005000068
+  }
+}

@@ -1,0 +1,1041 @@
+{
+  "name": "OpenArm 2.0",
+  "joints": [
+    {
+      "name": "openarm_body_link0_mount_joint",
+      "parent": "world",
+      "child": "openarm_body_link0",
+      "type": "fixed",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "openarm_body_arm_origin_joint",
+      "parent": "openarm_body_link0",
+      "child": "openarm_body_arm_origin",
+      "type": "fixed",
+      "xyz": [
+        0.0,
+        0.0,
+        0.697
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "openarm_left_base_link_mount_joint",
+      "parent": "openarm_body_link0",
+      "child": "openarm_left_base_link",
+      "type": "fixed",
+      "xyz": [
+        0.0,
+        0.03,
+        0.697
+      ],
+      "rpy": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "openarm_left_joint1",
+      "parent": "openarm_left_base_link",
+      "child": "openarm_left_link1",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0625,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "min": -3.4907,
+      "max": 1.3963,
+      "velocity": 16.755
+    },
+    {
+      "name": "openarm_left_joint2",
+      "parent": "openarm_left_link1",
+      "child": "openarm_left_link2",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0600000000000001,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "min": -3.3161,
+      "max": 0.17453,
+      "velocity": 16.755
+    },
+    {
+      "name": "openarm_left_joint3",
+      "parent": "openarm_left_link2",
+      "child": "openarm_left_link3",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.0662500000000008
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "min": -1.5708,
+      "max": 1.5708,
+      "velocity": 5.4454
+    },
+    {
+      "name": "openarm_left_joint4",
+      "parent": "openarm_left_link3",
+      "child": "openarm_left_link4",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.15375
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 2.4435,
+      "velocity": 5.4454
+    },
+    {
+      "name": "openarm_left_joint5",
+      "parent": "openarm_left_link4",
+      "child": "openarm_left_link5",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.0955000000000005
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "min": -1.5708,
+      "max": 1.5708,
+      "velocity": 20.944
+    },
+    {
+      "name": "openarm_left_joint6",
+      "parent": "openarm_left_link5",
+      "child": "openarm_left_link6",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.120499999999998
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "min": -0.7854,
+      "max": 0.7854,
+      "velocity": 20.944
+    },
+    {
+      "name": "openarm_left_joint7",
+      "parent": "openarm_left_link6",
+      "child": "openarm_left_ee_base_link",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "min": -1.5708,
+      "max": 1.5708,
+      "velocity": 20.944
+    },
+    {
+      "name": "openarm_left_finger_joint1",
+      "parent": "openarm_left_ee_base_link",
+      "child": "openarm_left_ee_link1",
+      "type": "fixed",
+      "xyz": [
+        -0.0014300000000004968,
+        -0.0180000000000009,
+        -0.0680000000000174
+      ],
+      "rpy": [
+        -0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "openarm_left_finger_joint2",
+      "parent": "openarm_left_ee_base_link",
+      "child": "openarm_left_ee_link2",
+      "type": "fixed",
+      "xyz": [
+        -0.0014300000000004968,
+        0.0180000000000012,
+        -0.0680000000000215
+      ],
+      "rpy": [
+        -0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "openarm_right_base_link_mount_joint",
+      "parent": "openarm_body_link0",
+      "child": "openarm_right_base_link",
+      "type": "fixed",
+      "xyz": [
+        0.0,
+        -0.03,
+        0.697
+      ],
+      "rpy": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "openarm_right_joint1",
+      "parent": "openarm_right_base_link",
+      "child": "openarm_right_link1",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        -0.0625,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "min": -1.3963,
+      "max": 3.4907,
+      "velocity": 16.755
+    },
+    {
+      "name": "openarm_right_joint2",
+      "parent": "openarm_right_link1",
+      "child": "openarm_right_link2",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        -0.0600000000000001,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "min": -0.17453,
+      "max": 3.3161,
+      "velocity": 16.755
+    },
+    {
+      "name": "openarm_right_joint3",
+      "parent": "openarm_right_link2",
+      "child": "openarm_right_link3",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.0662500000000008
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "min": -1.5708,
+      "max": 1.5708,
+      "velocity": 5.4454
+    },
+    {
+      "name": "openarm_right_joint4",
+      "parent": "openarm_right_link3",
+      "child": "openarm_right_link4",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.15375
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "min": 0.0,
+      "max": 2.4435,
+      "velocity": 5.4454
+    },
+    {
+      "name": "openarm_right_joint5",
+      "parent": "openarm_right_link4",
+      "child": "openarm_right_link5",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.0955000000000005
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "min": -1.5708,
+      "max": 1.5708,
+      "velocity": 20.944
+    },
+    {
+      "name": "openarm_right_joint6",
+      "parent": "openarm_right_link5",
+      "child": "openarm_right_link6",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        -0.120499999999998
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "min": -0.7854,
+      "max": 0.7854,
+      "velocity": 20.944
+    },
+    {
+      "name": "openarm_right_joint7",
+      "parent": "openarm_right_link6",
+      "child": "openarm_right_ee_base_link",
+      "type": "revolute",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "min": -1.5708,
+      "max": 1.5708,
+      "velocity": 20.944
+    },
+    {
+      "name": "openarm_right_finger_joint1",
+      "parent": "openarm_right_ee_base_link",
+      "child": "openarm_right_ee_link1",
+      "type": "fixed",
+      "xyz": [
+        -0.0014300000000004968,
+        0.0180000000000009,
+        -0.0680000000000174
+      ],
+      "rpy": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "openarm_right_finger_joint2",
+      "parent": "openarm_right_ee_base_link",
+      "child": "openarm_right_ee_link2",
+      "type": "fixed",
+      "xyz": [
+        -0.0014300000000004968,
+        -0.0180000000000012,
+        -0.0680000000000215
+      ],
+      "rpy": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    }
+  ],
+  "bodies": [
+    {
+      "link": "openarm_body_link0",
+      "a": [
+        0.0,
+        0.0,
+        0.00800921
+      ],
+      "b": [
+        0.0,
+        0.0,
+        0.7579908
+      ],
+      "r": 0.04242661
+    },
+    {
+      "link": "openarm_body_link0",
+      "a": [
+        -0.02287593,
+        -6e-08,
+        0.20659497
+      ],
+      "b": [
+        -0.13895108,
+        -6e-08,
+        0.00011139
+      ],
+      "r": 0.03405335
+    },
+    {
+      "link": "openarm_body_link0",
+      "a": [
+        -0.01056666,
+        0.0,
+        0.65513928
+      ],
+      "b": [
+        -0.01056666,
+        0.0,
+        0.68919546
+      ],
+      "r": 0.09816942
+    },
+    {
+      "link": "openarm_body_link0",
+      "a": [
+        -0.13588831,
+        0.0,
+        0.004
+      ],
+      "b": [
+        0.07588831,
+        0.0,
+        0.004
+      ],
+      "r": 0.09698606
+    },
+    {
+      "link": "openarm_body_link0",
+      "a": [
+        7e-08,
+        0.06251472,
+        0.00624031
+      ],
+      "b": [
+        7e-08,
+        0.02744026,
+        0.04131477
+      ],
+      "r": 0.03440519
+    },
+    {
+      "link": "openarm_body_link0",
+      "a": [
+        7e-08,
+        -0.06251484,
+        0.00624031
+      ],
+      "b": [
+        7e-08,
+        -0.02744038,
+        0.04131477
+      ],
+      "r": 0.03440519
+    },
+    {
+      "link": "openarm_left_base_link",
+      "a": [
+        -1.609e-05,
+        0.03071135,
+        -0.01986116
+      ],
+      "b": [
+        -9.941e-05,
+        0.03075492,
+        0.02013053
+      ],
+      "r": 0.05768305
+    },
+    {
+      "link": "openarm_left_link1",
+      "a": [
+        0.00151227,
+        0.03703871,
+        5.74e-06
+      ],
+      "b": [
+        0.00151227,
+        0.06201516,
+        5.74e-06
+      ],
+      "r": 0.05876158
+    },
+    {
+      "link": "openarm_left_link2",
+      "a": [
+        -0.04033107,
+        1.291e-05,
+        0.00060099
+      ],
+      "b": [
+        -0.01294379,
+        -0.00036322,
+        -0.04584817
+      ],
+      "r": 0.05026974
+    },
+    {
+      "link": "openarm_left_link3",
+      "a": [
+        -0.00384166,
+        -6.3e-07,
+        -0.15430315
+      ],
+      "b": [
+        -0.00384166,
+        -6.3e-07,
+        -0.02673697
+      ],
+      "r": 0.04584964
+    },
+    {
+      "link": "openarm_left_link4",
+      "a": [
+        0.00014051,
+        -0.00049902,
+        -0.00193739
+      ],
+      "b": [
+        -0.0043997,
+        0.00163459,
+        -0.06532622
+      ],
+      "r": 0.05269024
+    },
+    {
+      "link": "openarm_left_link5",
+      "a": [
+        0.0,
+        0.0,
+        -0.10294177
+      ],
+      "b": [
+        0.0,
+        0.0,
+        -0.0322073
+      ],
+      "r": 0.04528107
+    },
+    {
+      "link": "openarm_left_link6",
+      "a": [
+        -0.02585329,
+        -1e-08,
+        -2.343e-05
+      ],
+      "b": [
+        0.01778462,
+        -1e-08,
+        -2.343e-05
+      ],
+      "r": 0.03450638
+    },
+    {
+      "link": "openarm_left_ee_base_link",
+      "a": [
+        0.00785362,
+        0.00310559,
+        -0.06691832
+      ],
+      "b": [
+        0.01963569,
+        0.00126975,
+        -0.04109825
+      ],
+      "r": 0.06072123
+    },
+    {
+      "link": "openarm_left_ee_link1",
+      "a": [
+        -0.00032407,
+        0.00473207,
+        -0.08397069
+      ],
+      "b": [
+        -0.02441976,
+        -0.00366022,
+        -0.01806062
+      ],
+      "r": 0.03415192
+    },
+    {
+      "link": "openarm_left_ee_link2",
+      "a": [
+        -0.00053172,
+        -0.00527985,
+        -0.08346316
+      ],
+      "b": [
+        -0.02403367,
+        0.00365317,
+        -0.01832882
+      ],
+      "r": 0.03436856
+    },
+    {
+      "link": "openarm_right_base_link",
+      "a": [
+        -1.609e-05,
+        -0.03071135,
+        -0.01986116
+      ],
+      "b": [
+        -9.941e-05,
+        -0.03075492,
+        0.02013053
+      ],
+      "r": 0.05768305
+    },
+    {
+      "link": "openarm_right_link1",
+      "a": [
+        0.00151227,
+        -0.06201516,
+        5.74e-06
+      ],
+      "b": [
+        0.00151227,
+        -0.03703871,
+        5.74e-06
+      ],
+      "r": 0.05876158
+    },
+    {
+      "link": "openarm_right_link2",
+      "a": [
+        -0.01294379,
+        0.00036322,
+        -0.04584817
+      ],
+      "b": [
+        -0.04033107,
+        -1.291e-05,
+        0.00060099
+      ],
+      "r": 0.05026974
+    },
+    {
+      "link": "openarm_right_link3",
+      "a": [
+        -0.00384166,
+        -6.3e-07,
+        -0.15430315
+      ],
+      "b": [
+        -0.00384166,
+        -6.3e-07,
+        -0.02673697
+      ],
+      "r": 0.04584964
+    },
+    {
+      "link": "openarm_right_link4",
+      "a": [
+        0.00014051,
+        -0.00049902,
+        -0.00193739
+      ],
+      "b": [
+        -0.0043997,
+        0.00163459,
+        -0.06532622
+      ],
+      "r": 0.05269024
+    },
+    {
+      "link": "openarm_right_link5",
+      "a": [
+        0.0,
+        0.0,
+        -0.10294177
+      ],
+      "b": [
+        0.0,
+        0.0,
+        -0.0322073
+      ],
+      "r": 0.04528107
+    },
+    {
+      "link": "openarm_right_link6",
+      "a": [
+        -0.02585329,
+        1e-08,
+        -2.343e-05
+      ],
+      "b": [
+        0.01778462,
+        1e-08,
+        -2.343e-05
+      ],
+      "r": 0.03450638
+    },
+    {
+      "link": "openarm_right_ee_base_link",
+      "a": [
+        0.00785362,
+        -0.00310559,
+        -0.06691832
+      ],
+      "b": [
+        0.01963569,
+        -0.00126975,
+        -0.04109825
+      ],
+      "r": 0.06072123
+    },
+    {
+      "link": "openarm_right_ee_link1",
+      "a": [
+        -0.00032407,
+        -0.00473207,
+        -0.08397069
+      ],
+      "b": [
+        -0.02441976,
+        0.00366022,
+        -0.01806062
+      ],
+      "r": 0.03415192
+    },
+    {
+      "link": "openarm_right_ee_link2",
+      "a": [
+        -0.00053172,
+        0.00527985,
+        -0.08346316
+      ],
+      "b": [
+        -0.02403367,
+        -0.00365317,
+        -0.01832882
+      ],
+      "r": 0.03436856
+    }
+  ],
+  "ignore": [
+    [
+      "openarm_body_link0",
+      "openarm_left_base_link"
+    ],
+    [
+      "openarm_body_link0",
+      "openarm_left_link1"
+    ],
+    [
+      "openarm_body_link0",
+      "openarm_left_link2"
+    ],
+    [
+      "openarm_body_link0",
+      "openarm_right_base_link"
+    ],
+    [
+      "openarm_body_link0",
+      "openarm_right_link1"
+    ],
+    [
+      "openarm_body_link0",
+      "openarm_right_link2"
+    ],
+    [
+      "openarm_left_base_link",
+      "openarm_left_link1"
+    ],
+    [
+      "openarm_left_base_link",
+      "openarm_left_link2"
+    ],
+    [
+      "openarm_left_base_link",
+      "openarm_right_base_link"
+    ],
+    [
+      "openarm_left_base_link",
+      "openarm_right_link1"
+    ],
+    [
+      "openarm_left_base_link",
+      "openarm_right_link2"
+    ],
+    [
+      "openarm_left_ee_base_link",
+      "openarm_left_ee_link1"
+    ],
+    [
+      "openarm_left_ee_base_link",
+      "openarm_left_ee_link2"
+    ],
+    [
+      "openarm_left_ee_base_link",
+      "openarm_left_link5"
+    ],
+    [
+      "openarm_left_ee_base_link",
+      "openarm_left_link6"
+    ],
+    [
+      "openarm_left_ee_link1",
+      "openarm_left_ee_link2"
+    ],
+    [
+      "openarm_left_ee_link1",
+      "openarm_left_link5"
+    ],
+    [
+      "openarm_left_ee_link1",
+      "openarm_left_link6"
+    ],
+    [
+      "openarm_left_ee_link2",
+      "openarm_left_link5"
+    ],
+    [
+      "openarm_left_ee_link2",
+      "openarm_left_link6"
+    ],
+    [
+      "openarm_left_link1",
+      "openarm_left_link2"
+    ],
+    [
+      "openarm_left_link1",
+      "openarm_left_link3"
+    ],
+    [
+      "openarm_left_link1",
+      "openarm_right_base_link"
+    ],
+    [
+      "openarm_left_link2",
+      "openarm_left_link3"
+    ],
+    [
+      "openarm_left_link2",
+      "openarm_left_link4"
+    ],
+    [
+      "openarm_left_link2",
+      "openarm_right_base_link"
+    ],
+    [
+      "openarm_left_link3",
+      "openarm_left_link4"
+    ],
+    [
+      "openarm_left_link3",
+      "openarm_left_link5"
+    ],
+    [
+      "openarm_left_link4",
+      "openarm_left_link5"
+    ],
+    [
+      "openarm_left_link4",
+      "openarm_left_link6"
+    ],
+    [
+      "openarm_left_link5",
+      "openarm_left_link6"
+    ],
+    [
+      "openarm_right_base_link",
+      "openarm_right_link1"
+    ],
+    [
+      "openarm_right_base_link",
+      "openarm_right_link2"
+    ],
+    [
+      "openarm_right_ee_base_link",
+      "openarm_right_ee_link1"
+    ],
+    [
+      "openarm_right_ee_base_link",
+      "openarm_right_ee_link2"
+    ],
+    [
+      "openarm_right_ee_base_link",
+      "openarm_right_link5"
+    ],
+    [
+      "openarm_right_ee_base_link",
+      "openarm_right_link6"
+    ],
+    [
+      "openarm_right_ee_link1",
+      "openarm_right_ee_link2"
+    ],
+    [
+      "openarm_right_ee_link1",
+      "openarm_right_link5"
+    ],
+    [
+      "openarm_right_ee_link1",
+      "openarm_right_link6"
+    ],
+    [
+      "openarm_right_ee_link2",
+      "openarm_right_link5"
+    ],
+    [
+      "openarm_right_ee_link2",
+      "openarm_right_link6"
+    ],
+    [
+      "openarm_right_link1",
+      "openarm_right_link2"
+    ],
+    [
+      "openarm_right_link1",
+      "openarm_right_link3"
+    ],
+    [
+      "openarm_right_link2",
+      "openarm_right_link3"
+    ],
+    [
+      "openarm_right_link2",
+      "openarm_right_link4"
+    ],
+    [
+      "openarm_right_link3",
+      "openarm_right_link4"
+    ],
+    [
+      "openarm_right_link3",
+      "openarm_right_link5"
+    ],
+    [
+      "openarm_right_link4",
+      "openarm_right_link5"
+    ],
+    [
+      "openarm_right_link4",
+      "openarm_right_link6"
+    ],
+    [
+      "openarm_right_link5",
+      "openarm_right_link6"
+    ]
+  ]
+}

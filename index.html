@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Preview your video's motion on OpenArm, find collisions between samples and compare a repaired joint path."
+    />
+    <title>SweepFix · Robot motion studio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <svg
+            width="37"
+            height="36"
+            viewBox="0 0 38 36"
+            fill="none"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 26 18 13 33 26" stroke="#537085" />
+            <path d="M4 26Q18 -9 33 26" stroke="#5aeaaf" />
+            <circle cx="4" cy="26" r="3.8" fill="#d8e7f4" />
+            <circle cx="33" cy="26" r="3.8" fill="#d8e7f4" /></svg
+          >SweepFix<span class="version">Motion studio</span>
+        </div>
+        <div class="actions">
+          <a
+            class="code"
+            href="https://github.com/sige0002/sweepfix"
+            target="_blank"
+            rel="noopener"
+            >GitHub ↗</a
+          ><button id="input">Load path</button
+          ><button id="movie" class="primary">＋ Use video</button>
+        </div>
+      </header>
+      <div class="title">
+        <div>
+          <div class="kicker" id="robot">OpenArm 2.0</div>
+          <h1 id="name">Arm crossing</h1>
+        </div>
+        <div class="actions">
+          <select id="demo" aria-label="Example">
+            <option value="cross">Arm crossing</option>
+            <option value="torso">Arm vs torso</option>
+            <option value="dense">200 input poses</option>
+            <option value="clear">Clear motion</option>
+            <option value="local" hidden>Local input</option></select
+          ><button id="previous" aria-label="Previous example">‹</button
+          ><span class="id" id="id"></span
+          ><button id="next" aria-label="Next example">›</button>
+        </div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div class="panels">
+        <section class="panel old">
+          <canvas
+            id="left"
+            aria-label="Original robot path. Drag to rotate."
+          ></canvas>
+          <div class="paneltop">
+            <strong>01 &nbsp; Original</strong><span id="gap0"></span>
+          </div>
+          <div id="pair0" class="pair"></div>
+        </section>
+        <section class="panel new">
+          <canvas
+            id="right"
+            aria-label="Adjusted robot path. Drag to rotate."
+          ></canvas>
+          <div class="paneltop">
+            <strong id="rightTitle">02 &nbsp; Repaired</strong
+            ><span id="gap1"></span>
+          </div>
+          <div id="pair1" class="pair"></div>
+        </section>
+      </div>
+      <div class="sceneTools">
+        <span>Drag to orbit · Scroll to zoom</span>
+        <div class="checks">
+          <label><input type="checkbox" id="proxy" /> Collision shapes</label
+          ><label
+            ><input type="checkbox" id="trails" checked /> Wrist paths</label
+          ><button id="reset" class="quiet">Reset view</button>
+        </div>
+      </div>
+      <section class="scope">
+        <div class="bar">
+          <div class="actions">
+            <button id="play" class="play" aria-label="Play">▶</button
+            ><output id="clock"></output
+            ><select id="rate" aria-label="Speed">
+              <option value=".25">0.25×</option>
+              <option value=".5" selected>0.5×</option>
+              <option value="1">1×</option></select
+            ><button id="jump" class="quiet">Focus conflict</button>
+          </div>
+          <div class="key">
+            <span>Capsule gap</span><span class="dot old">Original</span
+            ><span class="dot new">Result</span>
+          </div>
+        </div>
+        <div class="chart">
+          <canvas id="chart"></canvas
+          ><input
+            type="range"
+            id="scrub"
+            aria-label="Replay time"
+            min="0"
+            max="10000"
+            step="1"
+          />
+        </div>
+      </section>
+      <section class="result">
+        <div>
+          <h2 id="outcome"></h2>
+          <p id="detail"></p>
+        </div>
+        <button id="save" class="primary">Download CSV ↓</button>
+      </section>
+      <section id="recording" hidden>
+        <div class="footage">
+          <video id="clip" muted playsinline></video
+          ><canvas id="bones"></canvas>
+        </div>
+        <div>
+          <h2>Source motion</h2>
+          <p id="trackStats"></p>
+          <p>
+            Shoulder-relative estimates. The longest continuous run is shown.
+            Hands, objects and contact forces are not inferred.
+          </p>
+        </div>
+      </section>
+      <div class="tune">
+        <label
+          >Margin, mm<input
+            type="number"
+            min="0"
+            max="500"
+            step="1"
+            id="margin"
+            value="5"
+        /></label>
+        <label
+          >Max change, rad or m<input
+            type="number"
+            min="0.001"
+            max="4"
+            step="0.01"
+            id="delta"
+            value="0.5"
+        /></label>
+        <label
+          >Repair strategy<select id="strategy">
+            <option value="repair">Keep all knots</option>
+            <option value="untangle">Allow pose edits</option>
+          </select></label
+        >
+        <label class="velocity"
+          ><input type="checkbox" id="velocity" checked /> Use speed caps</label
+        >
+        <button id="run">Recompute</button>
+      </div>
+      <details>
+        <summary>Model, excluded pairs and limitations</summary>
+        <p id="spec"></p>
+        <p>
+          All distances use capsule enclosures. The graph samples the paths for
+          display. The separate interval test checks linear interpolation in
+          joint space with the specified margin and reports unresolved
+          intervals. Speed caps apply only to joints that declare them. Sharp
+          changes in velocity are allowed at knots.
+        </p>
+        <p>
+          Reference preview only. No acceleration, torque, controller, external
+          obstacle or stopping guarantees. Never stream the CSV directly to
+          hardware.
+        </p>
+        <div class="actions">
+          <button id="poseFile" hidden>Arm directions</button
+          ><button id="originalFile">Input CSV</button
+          ><button id="modelFile">Model JSON</button
+          ><button id="auditFile">Audit JSON</button>
+        </div>
+      </details>
+      <!-- LICENSES -->
+      <footer>
+        Local processing · Kinematic model only
+        <a href="https://github.com/sige0002/sweepfix/blob/main/NOTICE.md"
+          >Credits &amp; licenses</a
+        >
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <form method="dialog">
+        <button class="quiet" aria-label="Close" id="close">✕</button>
+      </form>
+      <h2 id="prompt"></h2>
+      <p id="instructions"></p>
+      <input id="files" type="file" multiple />
+      <div id="capture" hidden>
+        <p>Or record a local clip without audio</p>
+        <button id="startCam">Record 8 seconds</button>
+        <button id="stopCam" hidden>Finish now</button>
+        <video
+          id="preview"
+          style="
+            width: 100%;
+            max-height: 200px;
+            margin-top: 8px;
+            transform: scaleX(-1);
+          "
+          muted
+          playsinline
+          hidden
+        ></video>
+      </div>
+      <p id="limits"></p>
+      <button class="primary" id="load">Load</button>
+      <p id="feedback" role="status"></p>
+    </dialog>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
