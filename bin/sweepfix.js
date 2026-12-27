@@ -23,6 +23,7 @@ sweepfix retarget directions.json --out DIR [--model model.json --rig rig.json]
 
 Defaults: OpenArm 2.0, --margin-mm 5, --max-delta 0.5, enforce declared speed limits during edits.
 Options: --ignore-speed, --lock JOINT (repeatable). Scan checks geometry only.
+Use --track LINK (repeatable) on repair or demo to reduce link-origin drift.
 Return 0 for verified output, 3 for a hit, unresolved sweep or unsuccessful repair, 2 for errors.
 Use a fresh output directory. All commands are offline. No hardware control.`;
 function asset(name) {
@@ -42,6 +43,7 @@ function main() {
       "margin-mm": { type: "string", default: "5" },
       "max-delta": { type: "string", default: "0.5" },
       "ignore-speed": { type: "boolean" },
+      track: { type: "string", multiple: true, default: [] },
       lock: { type: "string", multiple: true, default: [] },
       out: { type: "string" },
       model: { type: "string" },
@@ -82,6 +84,11 @@ function main() {
     (v.stl.length && !v.model?.endsWith(".urdf"))
   )
     throw new Error("Option does not apply to this command");
+  if (v.track.length) {
+    if (cmd !== "repair" && cmd !== "demo")
+      throw new Error("--track requires repair or demo");
+    opts.track = v.track;
+  }
   if (cmd === "scan" && (v.lock.length || v["ignore-speed"]))
     throw new Error("Scan checks geometry only");
   if (cmd === "retarget" && v.model && !v.rig)

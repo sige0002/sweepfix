@@ -194,12 +194,22 @@ function panel(canvas, color) {
   halo.renderOrder = 8;
   scene.add(orb, halo);
   let rig, trail, model, real;
-  function set(m, frames, isDemo) {
+  function set(m, frames, isDemo, reference) {
     model = m;
     real = isDemo;
     dispose(content);
     rig = robot(model, real);
     trail = trajectory(model, frames, color);
+    if (reference) {
+      const original = trajectory(model, reference, 0xd2e6fd);
+      original.traverse((o) => {
+        if (o.material) {
+          o.material.transparent = true;
+          o.material.opacity = 0.65;
+        }
+      });
+      trail.add(original);
+    }
     content.add(rig.root, trail);
   }
   function reset(center, distance, direction) {
@@ -281,9 +291,9 @@ export function scene(left, right) {
     a.render();
     b.render();
   }
-  function set(model, frames, patched, real, view) {
-    a.set(model, frames, real);
-    b.set(model, patched ?? frames, real);
+  function set(model, frames, patched, real, view, reference) {
+    a.set(model, frames, real, reference);
+    b.set(model, patched ?? frames, real, reference);
     if (real) {
       center = new T.Vector3(0.13, 0, view === "video" ? 0.615 : 0.44);
       dir = vec(

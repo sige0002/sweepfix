@@ -47,6 +47,7 @@
           <h1 id="name">Arm crossing</h1>
         </div>
         <div class="actions">
+          <button id="versus">Compare OMPL</button>
           <select id="demo" aria-label="Example">
             <option value="cross">Arm crossing</option>
             <option value="torso">Arm vs torso</option>
@@ -66,7 +67,8 @@
             aria-label="Original robot path. Drag to rotate."
           ></canvas>
           <div class="paneltop">
-            <strong>01 &nbsp; Original</strong><span id="gap0"></span>
+            <strong id="leftTitle">01 &nbsp; Original</strong
+            ><span id="gap0"></span>
           </div>
           <div id="pair0" class="pair"></div>
         </section>
@@ -103,8 +105,9 @@
             ><button id="jump" class="quiet">Focus conflict</button>
           </div>
           <div class="key">
-            <span>Capsule gap</span><span class="dot old">Original</span
-            ><span class="dot new">Result</span>
+            <span id="measure">Capsule gap</span
+            ><span class="dot old" id="key0">Original</span
+            ><span class="dot new" id="key1">Result</span>
           </div>
         </div>
         <div class="chart">
@@ -140,7 +143,18 @@
           </p>
         </div>
       </section>
-      <div class="tune">
+      <p hidden id="protocol">
+        White lines show the original wrist paths. We replay the best wrist fit
+        from six OMPL RRTConnect runs and compute the SweepFix edit here. Both
+        must pass the same 5 mm sweep, velocity and 0.5 rad change checks.
+        <a
+          href="https://github.com/sige0002/sweepfix/blob/main/docs/ompl.md"
+          target="_blank"
+          rel="noopener"
+          >Method &amp; limitations ↗</a
+        >
+      </p>
+      <div class="tune" id="tune">
         <label
           >Margin, mm<input
             type="number"
@@ -162,6 +176,9 @@
         <label
           >Repair strategy<select id="strategy">
             <option value="repair">Keep all knots</option>
+            <option id="trackOption" value="track">
+              Keep knots + fit wrists
+            </option>
             <option value="untangle">Allow pose edits</option>
           </select></label
         >

@@ -63,6 +63,7 @@ Use a model from `compile` and an array of at least two `{ t, q }` frames in str
 | `maxDelta`        | `0.5`   | Maximum absolute change **per axis** relative to the original interpolation at the same time. A single number applies in each joint's own units.            |
 | `locked`          | `[]`    | Distinct movable joint names that must continue along the original interpolation.                                                                           |
 | `respectVelocity` | `false` | Require every segment slope to obey each declared joint velocity cap. Missing caps are unconstrained. An overspeed input fails even if geometrically clear. |
+| `track` | `[]` | Optional list of up to eight model link names. Fit their origin paths after finding a verified detour. Applies to `repair` only. |
 
 Malformed inputs, invalid options and out-of-limit positions throw. A valid request returns a report.
 
@@ -78,6 +79,19 @@ Malformed inputs, invalid options and out-of-limit positions throw. A valid requ
 3. Try signed displacements along the projected contact normal, transverse Cartesian directions and individual joint axes. Each proposal inserts either one knot or a pair with the same offset from the original motion. The available displacement accounts for joint limits, `maxDelta` and optional entry and exit speed caps. Separate collisions may be split at a clear sample and patched independently, at most two levels deep.
 4. A few point tests cheaply discard bad candidates. Each survivor must pass a continuous sweep. Reduce a successful edit along its chosen direction, keeping a verified candidate. The search stops after at most 24,000 charged samples per call.
 5. Check the bounds and sweep the resulting path again at the requested margin. An inconclusive sweep never accepts a repair. The difference between the two interpolants is affine between successive output knots, so checking deviation at every knot also bounds every intermediate deviation.
+
+## Fit a tool or wrist path
+
+A joint-space detour can move a gripper surprisingly far. To prioritize a link, supply `track: ["my_tool_link"]` in the JavaScript options or repeat `--track` in the CLI. The built-in browser choice is **Keep knots + fit wrists**.
+
+```sh
+node bin/sweepfix.js repair examples/openarm/torso.csv --out fitted \
+  --track openarm_left_ee_base_link --track openarm_right_ee_base_link
+```
+
+For an already repaired segment with one or two added knots, the [refinement](../src/track.js) subdivides the detour to three interior knots. It builds a damped quadratic model of link-origin tracking error at 31 interior times. The step penalizes joint displacement and changes in the displacement between knots. Point Jacobians at the nearest capsule pairs supply linearized separation constraints. A collision found on an attempted step can add another constraint. See [Schulman et al.](https://journals.sagepub.com/doi/10.1177/0278364914528132) for background on sequential convex optimization.
+
+The refinement can run up to six passes with their own evaluation budgets. It keeps only steps that reduce sampled total squared origin error, obey the edit and speed bounds, and pass the continuous collision check. If no improvement passes, it retains the basic repair. Models with more than 24 moving joints or segments needing more than two inserted knots skip refinement. This objective does not bound rotation, individual link errors or the worst error between samples. [Comparison with OMPL](ompl.md)
 
 ## Limits
 

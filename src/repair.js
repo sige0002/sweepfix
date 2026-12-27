@@ -1,4 +1,5 @@
 // Deterministic local detours. Only sweep.scan can accept a proposed motion.
+import { follow } from "./track.js";
 import { nearest, scan } from "./sweep.js";
 import {
   EXHAUSTED,
@@ -170,6 +171,15 @@ export function repair(model, frames, options = {}) {
     SEARCH_LIMIT,
   );
   const { caps, margin, maxDelta, joints } = job;
+  const links = options.track ?? [];
+  const names = new Set(model.spec.joints.flatMap((j) => [j.parent, j.child]));
+  if (
+    !Array.isArray(links) ||
+    links.length > 8 ||
+    new Set(links).size !== links.length ||
+    [...links].some((x) => !names.has(x))
+  )
+    throw new RangeError("track requires up to eight distinct link names");
   const fast = tooFast(caps, frames);
   if (fast >= 0)
     return result(
@@ -201,7 +211,7 @@ export function repair(model, frames, options = {}) {
       if (local.status === "unknown")
         return result("failed", "Unresolved segment " + i + ".");
       if (local.status === "hit") {
-        const edits = patch(job, a, b, local.witness, [a, b]);
+        let edits = patch(job, a, b, local.witness, [a, b]);
         if (!edits)
           return result(
             "failed",
@@ -209,6 +219,7 @@ export function repair(model, frames, options = {}) {
               i +
               " within the requested limits.",
           );
+        if (links.length) edits = follow(job, a, b, edits, links);
         for (const f of edits) {
           const base = at(a, b, f.t);
           for (let j = 0; j < base.length; j++) {

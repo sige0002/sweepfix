@@ -16,6 +16,12 @@
 - **関節列**　**Load path** で CSV と必要に応じて展開済み URDF、衝突形状の STL を同時に選びます。時刻は秒、回転は rad、直動は m です。[入力例](import.md)
 - **修正方針**　既存の姿勢をすべて残す場合は **Keep all knots**、記録された姿勢自体が干渉している場合は **Allow pose edits** を選びます。後者は始点と終点も変更できます。[200 点の例](https://sige0002.github.io/sweepfix/?example=dense)
 
+## どちらの経路が元の手先に近いか
+
+[OMPL と同時再生](https://sige0002.github.io/sweepfix/?example=torso&id=30&compare=ompl)では、左が OMPL RRTConnect の 6 回の探索から手先のずれが最小の案を選んだ結果、右が SweepFix の **Keep knots + fit wrists** です。白線は修正前の手先の経路です。**Focus difference** で差が大きい瞬間を拡大します。
+
+合成 248 軌道で、同じ時刻の元の手先位置からのずれを両腕で測りました。軌道ごとの RMS の平均は OMPL の 33.98 mm に対して SweepFix は 23.43 mm でした。[OMPL が優れた例](https://sige0002.github.io/sweepfix/?example=torso&id=31&compare=ompl)もあります。関節の移動距離を最小にする選び方では OMPL が優位です。[比較条件と再現手順](ompl.md)
+
 ## 何を検証したか
 
 途中で干渉するように選んだ OpenArm の合成軌道 248 本を検証しました。独立した STL メッシュ検査では、修正前の全軌道に接触があり、修正後に調べた延べ 32,312 姿勢で 5 mm 以下の接近は 0 件でした。メッシュ検査は離散的です。連続区間の判定にはカプセル近似を使います。近似による過剰な検出や、対象から除外した部品があります。

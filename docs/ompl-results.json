@@ -1,0 +1,1205 @@
+{
+  "run": {
+    "modelSha256": "41ec12a1ea4e73525c6879848af4048345ed8cd19d8056e53c8a8070d513d89e",
+    "inputSha256": "62f7e0a84cf0df379b28c5bdf37afa66ae8468eb97ec2894736ea8f2dc4dda4a",
+    "options": {
+      "margin": 0.005,
+      "maxDelta": 0.5,
+      "respectVelocity": true
+    },
+    "T": 1.5,
+    "samples": 129,
+    "ompl": "2.0.3",
+    "seeds": [
+      104729,
+      1337,
+      66557
+    ],
+    "plannerRange": 1.4,
+    "motionBudget": 4096
+  },
+  "trials": [
+    {
+      "mode": "full",
+      "seed": 104729,
+      "misses": [],
+      "simplified": {
+        "jointRad": 0.0957914,
+        "wristMm": 52.1154518,
+        "lengthRad": 2.0815648,
+        "knots": 4.5241935,
+        "bends": 3.5040323,
+        "peakRad": 0.2568773,
+        "maxSpeedFraction": 0.2031508
+      },
+      "contracted": {
+        "jointRad": 0.0604632,
+        "wristMm": 40.2048586,
+        "lengthRad": 1.8438385,
+        "knots": 4.5241935,
+        "bends": 3.5040323,
+        "peakRad": 0.2224145,
+        "maxSpeedFraction": 0.1883997
+      }
+    },
+    {
+      "mode": "full",
+      "seed": 1337,
+      "misses": [],
+      "simplified": {
+        "jointRad": 0.0933201,
+        "wristMm": 53.4993877,
+        "lengthRad": 2.0618618,
+        "knots": 4.8185484,
+        "bends": 3.608871,
+        "peakRad": 0.2473656,
+        "maxSpeedFraction": 0.1908637
+      },
+      "contracted": {
+        "jointRad": 0.0590919,
+        "wristMm": 41.0891848,
+        "lengthRad": 1.8334766,
+        "knots": 4.8185484,
+        "bends": 3.608871,
+        "peakRad": 0.2187076,
+        "maxSpeedFraction": 0.1790784
+      }
+    },
+    {
+      "mode": "full",
+      "seed": 66557,
+      "misses": [],
+      "simplified": {
+        "jointRad": 0.0963105,
+        "wristMm": 53.5052474,
+        "lengthRad": 2.085947,
+        "knots": 4.5806452,
+        "bends": 3.6209677,
+        "peakRad": 0.2552848,
+        "maxSpeedFraction": 0.199917
+      },
+      "contracted": {
+        "jointRad": 0.0611054,
+        "wristMm": 40.501061,
+        "lengthRad": 1.8491016,
+        "knots": 4.5806452,
+        "bends": 3.6209677,
+        "peakRad": 0.22437,
+        "maxSpeedFraction": 0.1825322
+      }
+    },
+    {
+      "mode": "reduced",
+      "seed": 104729,
+      "misses": [
+        [
+          "torso",
+          96
+        ]
+      ],
+      "simplified": {
+        "jointRad": 0.0751655,
+        "wristMm": 46.0418421,
+        "lengthRad": 1.9271034,
+        "knots": 4.5384615,
+        "bends": 3.5182186,
+        "peakRad": 0.251113,
+        "maxSpeedFraction": 0.1973634
+      },
+      "contracted": {
+        "jointRad": 0.059757,
+        "wristMm": 42.4528612,
+        "lengthRad": 1.8395471,
+        "knots": 4.5384615,
+        "bends": 3.5182186,
+        "peakRad": 0.2269597,
+        "maxSpeedFraction": 0.1832846
+      }
+    },
+    {
+      "mode": "reduced",
+      "seed": 1337,
+      "misses": [
+        [
+          "torso",
+          96
+        ]
+      ],
+      "simplified": {
+        "jointRad": 0.0752268,
+        "wristMm": 43.9213396,
+        "lengthRad": 1.9318269,
+        "knots": 4.4736842,
+        "bends": 3.6477733,
+        "peakRad": 0.2527019,
+        "maxSpeedFraction": 0.1981997
+      },
+      "contracted": {
+        "jointRad": 0.0605549,
+        "wristMm": 40.8795873,
+        "lengthRad": 1.8474115,
+        "knots": 4.4736842,
+        "bends": 3.6477733,
+        "peakRad": 0.2297505,
+        "maxSpeedFraction": 0.1845876
+      }
+    },
+    {
+      "mode": "reduced",
+      "seed": 66557,
+      "misses": [
+        [
+          "torso",
+          96
+        ]
+      ],
+      "simplified": {
+        "jointRad": 0.0760899,
+        "wristMm": 45.291423,
+        "lengthRad": 1.9371979,
+        "knots": 4.611336,
+        "bends": 3.4979757,
+        "peakRad": 0.2545894,
+        "maxSpeedFraction": 0.2005249
+      },
+      "contracted": {
+        "jointRad": 0.0605132,
+        "wristMm": 41.528743,
+        "lengthRad": 1.8481077,
+        "knots": 4.611336,
+        "bends": 3.4979757,
+        "peakRad": 0.2289401,
+        "maxSpeedFraction": 0.1870655
+      }
+    }
+  ],
+  "all": {
+    "sweepfix": {
+      "attempted": 248,
+      "passed": 248,
+      "mean": {
+        "jointRad": 0.0532357,
+        "wristMm": 45.1432054,
+        "lengthRad": 1.8439682,
+        "knots": 1.0201613,
+        "bends": 1.0201613,
+        "peakRad": 0.2177362,
+        "maxSpeedFraction": 0.1606968
+      },
+      "median": {
+        "jointRad": 0.0433112,
+        "wristMm": 38.1882792,
+        "lengthRad": 1.8148947,
+        "knots": 1.0,
+        "bends": 1.0,
+        "peakRad": 0.1875,
+        "maxSpeedFraction": 0.1527038
+      }
+    },
+    "tracked": {
+      "attempted": 248,
+      "passed": 248,
+      "mean": {
+        "jointRad": 0.05422,
+        "wristMm": 23.433398,
+        "lengthRad": 1.8493367,
+        "knots": 3.0,
+        "bends": 3.0,
+        "peakRad": 0.2252967,
+        "maxSpeedFraction": 0.1645856
+      },
+      "median": {
+        "jointRad": 0.0490698,
+        "wristMm": 20.9742146,
+        "lengthRad": 1.8402831,
+        "knots": 3.0,
+        "bends": 3.0,
+        "peakRad": 0.1957005,
+        "maxSpeedFraction": 0.1582094
+      },
+      "paired": 248,
+      "sweepfixLower": {
+        "jointRad": 184,
+        "wristMm": 0,
+        "lengthRad": 200,
+        "knots": 248,
+        "bends": 248,
+        "peakRad": 156,
+        "maxSpeedFraction": 192
+      }
+    },
+    "full_simplified": {
+      "attempted": 744,
+      "passed": 744,
+      "mean": {
+        "jointRad": 0.0951407,
+        "wristMm": 53.040029,
+        "lengthRad": 2.0764579,
+        "knots": 4.641129,
+        "bends": 3.577957,
+        "peakRad": 0.2531759,
+        "maxSpeedFraction": 0.1979772
+      },
+      "median": {
+        "jointRad": 0.0923477,
+        "wristMm": 50.5586788,
+        "lengthRad": 2.0795279,
+        "knots": 4.0,
+        "bends": 3.0,
+        "peakRad": 0.2481933,
+        "maxSpeedFraction": 0.1821958
+      },
+      "paired": 744,
+      "sweepfixLower": {
+        "jointRad": 696,
+        "wristMm": 569,
+        "lengthRad": 692,
+        "knots": 645,
+        "bends": 639,
+        "peakRad": 519,
+        "maxSpeedFraction": 593
+      },
+      "trackedLower": {
+        "jointRad": 731,
+        "wristMm": 743,
+        "lengthRad": 717,
+        "knots": 421,
+        "bends": 319,
+        "peakRad": 459,
+        "maxSpeedFraction": 510
+      }
+    },
+    "full_contracted": {
+      "attempted": 744,
+      "passed": 744,
+      "mean": {
+        "jointRad": 0.0602202,
+        "wristMm": 40.5983681,
+        "lengthRad": 1.8421389,
+        "knots": 4.641129,
+        "bends": 3.577957,
+        "peakRad": 0.2218307,
+        "maxSpeedFraction": 0.1833368
+      },
+      "median": {
+        "jointRad": 0.0564915,
+        "wristMm": 37.4588506,
+        "lengthRad": 1.833592,
+        "knots": 4.0,
+        "bends": 3.0,
+        "peakRad": 0.2120221,
+        "maxSpeedFraction": 0.16869
+      },
+      "paired": 744,
+      "sweepfixLower": {
+        "jointRad": 595,
+        "wristMm": 358,
+        "lengthRad": 570,
+        "knots": 645,
+        "bends": 639,
+        "peakRad": 436,
+        "maxSpeedFraction": 457
+      },
+      "trackedLower": {
+        "jointRad": 471,
+        "wristMm": 742,
+        "lengthRad": 318,
+        "knots": 421,
+        "bends": 319,
+        "peakRad": 354,
+        "maxSpeedFraction": 388
+      }
+    },
+    "reduced_simplified": {
+      "attempted": 744,
+      "passed": 741,
+      "mean": {
+        "jointRad": 0.0754941,
+        "wristMm": 45.0848682,
+        "lengthRad": 1.9320427,
+        "knots": 4.5411606,
+        "bends": 3.5546559,
+        "peakRad": 0.2528014,
+        "maxSpeedFraction": 0.198696
+      },
+      "median": {
+        "jointRad": 0.0730306,
+        "wristMm": 42.1118046,
+        "lengthRad": 1.9180385,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.2380323,
+        "maxSpeedFraction": 0.1844936
+      },
+      "paired": 741,
+      "sweepfixLower": {
+        "jointRad": 645,
+        "wristMm": 435,
+        "lengthRad": 633,
+        "knots": 654,
+        "bends": 649,
+        "peakRad": 498,
+        "maxSpeedFraction": 605
+      },
+      "trackedLower": {
+        "jointRad": 639,
+        "wristMm": 737,
+        "lengthRad": 528,
+        "knots": 407,
+        "bends": 316,
+        "peakRad": 440,
+        "maxSpeedFraction": 510
+      }
+    },
+    "reduced_contracted": {
+      "attempted": 744,
+      "passed": 741,
+      "mean": {
+        "jointRad": 0.060275,
+        "wristMm": 41.6203972,
+        "lengthRad": 1.8450221,
+        "knots": 4.5411606,
+        "bends": 3.5546559,
+        "peakRad": 0.2285501,
+        "maxSpeedFraction": 0.1849792
+      },
+      "median": {
+        "jointRad": 0.0560505,
+        "wristMm": 38.8747176,
+        "lengthRad": 1.8258668,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.213929,
+        "maxSpeedFraction": 0.1709455
+      },
+      "paired": 741,
+      "sweepfixLower": {
+        "jointRad": 592,
+        "wristMm": 371,
+        "lengthRad": 563,
+        "knots": 654,
+        "bends": 649,
+        "peakRad": 461,
+        "maxSpeedFraction": 474
+      },
+      "trackedLower": {
+        "jointRad": 488,
+        "wristMm": 737,
+        "lengthRad": 336,
+        "knots": 407,
+        "bends": 316,
+        "peakRad": 372,
+        "maxSpeedFraction": 403
+      }
+    },
+    "bestJoint": {
+      "attempted": 248,
+      "passed": 248,
+      "mean": {
+        "jointRad": 0.0488684,
+        "wristMm": 38.5162597,
+        "lengthRad": 1.7869707,
+        "knots": 4.2016129,
+        "bends": 3.4435484,
+        "peakRad": 0.1870574,
+        "maxSpeedFraction": 0.1712808
+      },
+      "median": {
+        "jointRad": 0.045556,
+        "wristMm": 35.2571056,
+        "lengthRad": 1.7785888,
+        "knots": 3.0,
+        "bends": 3.0,
+        "peakRad": 0.1647381,
+        "maxSpeedFraction": 0.1642145
+      },
+      "paired": 248,
+      "sweepfixLower": {
+        "jointRad": 163,
+        "wristMm": 97,
+        "lengthRad": 142,
+        "knots": 203,
+        "bends": 203,
+        "peakRad": 103,
+        "maxSpeedFraction": 138
+      },
+      "trackedLower": {
+        "jointRad": 65,
+        "wristMm": 247,
+        "lengthRad": 30,
+        "knots": 122,
+        "bends": 97,
+        "peakRad": 63,
+        "maxSpeedFraction": 103
+      }
+    },
+    "bestWrist": {
+      "attempted": 248,
+      "passed": 248,
+      "mean": {
+        "jointRad": 0.0614242,
+        "wristMm": 33.978107,
+        "lengthRad": 1.8579378,
+        "knots": 4.7983871,
+        "bends": 3.6774194,
+        "peakRad": 0.2177775,
+        "maxSpeedFraction": 0.1821089
+      },
+      "median": {
+        "jointRad": 0.0561758,
+        "wristMm": 31.0782311,
+        "lengthRad": 1.8401496,
+        "knots": 4.0,
+        "bends": 3.0,
+        "peakRad": 0.2046508,
+        "maxSpeedFraction": 0.1643653
+      },
+      "paired": 248,
+      "sweepfixLower": {
+        "jointRad": 197,
+        "wristMm": 35,
+        "lengthRad": 184,
+        "knots": 221,
+        "bends": 221,
+        "peakRad": 136,
+        "maxSpeedFraction": 151
+      },
+      "trackedLower": {
+        "jointRad": 165,
+        "wristMm": 246,
+        "lengthRad": 114,
+        "knots": 144,
+        "bends": 111,
+        "peakRad": 103,
+        "maxSpeedFraction": 132
+      }
+    },
+    "shortest": {
+      "attempted": 248,
+      "passed": 248,
+      "mean": {
+        "jointRad": 0.0500403,
+        "wristMm": 39.3906197,
+        "lengthRad": 1.7814862,
+        "knots": 4.3064516,
+        "bends": 3.5524194,
+        "peakRad": 0.1858986,
+        "maxSpeedFraction": 0.1709676
+      },
+      "median": {
+        "jointRad": 0.046282,
+        "wristMm": 36.4288271,
+        "lengthRad": 1.7667974,
+        "knots": 4.0,
+        "bends": 3.0,
+        "peakRad": 0.165848,
+        "maxSpeedFraction": 0.165273
+      },
+      "paired": 248,
+      "sweepfixLower": {
+        "jointRad": 167,
+        "wristMm": 108,
+        "lengthRad": 135,
+        "knots": 217,
+        "bends": 216,
+        "peakRad": 97,
+        "maxSpeedFraction": 144
+      },
+      "trackedLower": {
+        "jointRad": 75,
+        "wristMm": 247,
+        "lengthRad": 23,
+        "knots": 129,
+        "bends": 102,
+        "peakRad": 59,
+        "maxSpeedFraction": 120
+      }
+    }
+  },
+  "development": {
+    "sweepfix": {
+      "attempted": 199,
+      "passed": 199,
+      "mean": {
+        "jointRad": 0.0541373,
+        "wristMm": 45.4691504,
+        "lengthRad": 1.8472759,
+        "knots": 1.0201005,
+        "bends": 1.0201005,
+        "peakRad": 0.2187476,
+        "maxSpeedFraction": 0.1610268
+      },
+      "median": {
+        "jointRad": 0.0433911,
+        "wristMm": 38.3911567,
+        "lengthRad": 1.7979533,
+        "knots": 1,
+        "bends": 1,
+        "peakRad": 0.1835937,
+        "maxSpeedFraction": 0.1523535
+      }
+    },
+    "tracked": {
+      "attempted": 199,
+      "passed": 199,
+      "mean": {
+        "jointRad": 0.0543883,
+        "wristMm": 23.5106365,
+        "lengthRad": 1.8481346,
+        "knots": 3.0,
+        "bends": 3.0,
+        "peakRad": 0.2261144,
+        "maxSpeedFraction": 0.1646596
+      },
+      "median": {
+        "jointRad": 0.0489006,
+        "wristMm": 21.0459604,
+        "lengthRad": 1.8393967,
+        "knots": 3,
+        "bends": 3,
+        "peakRad": 0.1955322,
+        "maxSpeedFraction": 0.1582178
+      },
+      "paired": 199,
+      "sweepfixLower": {
+        "jointRad": 144,
+        "wristMm": 0,
+        "lengthRad": 158,
+        "knots": 199,
+        "bends": 199,
+        "peakRad": 124,
+        "maxSpeedFraction": 153
+      }
+    },
+    "full_simplified": {
+      "attempted": 597,
+      "passed": 597,
+      "mean": {
+        "jointRad": 0.0951552,
+        "wristMm": 52.6147162,
+        "lengthRad": 2.0728216,
+        "knots": 4.7470687,
+        "bends": 3.6281407,
+        "peakRad": 0.2527784,
+        "maxSpeedFraction": 0.1978453
+      },
+      "median": {
+        "jointRad": 0.0922291,
+        "wristMm": 49.4898051,
+        "lengthRad": 2.0715997,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.2481998,
+        "maxSpeedFraction": 0.1852206
+      },
+      "paired": 597,
+      "sweepfixLower": {
+        "jointRad": 556,
+        "wristMm": 451,
+        "lengthRad": 553,
+        "knots": 522,
+        "bends": 517,
+        "peakRad": 417,
+        "maxSpeedFraction": 477
+      },
+      "trackedLower": {
+        "jointRad": 584,
+        "wristMm": 596,
+        "lengthRad": 574,
+        "knots": 347,
+        "bends": 262,
+        "peakRad": 367,
+        "maxSpeedFraction": 414
+      }
+    },
+    "full_contracted": {
+      "attempted": 597,
+      "passed": 597,
+      "mean": {
+        "jointRad": 0.0603179,
+        "wristMm": 40.5835235,
+        "lengthRad": 1.8392619,
+        "knots": 4.7470687,
+        "bends": 3.6281407,
+        "peakRad": 0.221853,
+        "maxSpeedFraction": 0.1830362
+      },
+      "median": {
+        "jointRad": 0.0568505,
+        "wristMm": 37.4773811,
+        "lengthRad": 1.8285197,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.2118395,
+        "maxSpeedFraction": 0.1709584
+      },
+      "paired": 597,
+      "sweepfixLower": {
+        "jointRad": 476,
+        "wristMm": 279,
+        "lengthRad": 454,
+        "knots": 522,
+        "bends": 517,
+        "peakRad": 345,
+        "maxSpeedFraction": 369
+      },
+      "trackedLower": {
+        "jointRad": 374,
+        "wristMm": 595,
+        "lengthRad": 249,
+        "knots": 347,
+        "bends": 262,
+        "peakRad": 288,
+        "maxSpeedFraction": 316
+      }
+    },
+    "reduced_simplified": {
+      "attempted": 597,
+      "passed": 594,
+      "mean": {
+        "jointRad": 0.0755893,
+        "wristMm": 45.03338,
+        "lengthRad": 1.9307902,
+        "knots": 4.46633,
+        "bends": 3.53367,
+        "peakRad": 0.2531417,
+        "maxSpeedFraction": 0.1988664
+      },
+      "median": {
+        "jointRad": 0.0725328,
+        "wristMm": 42.1229591,
+        "lengthRad": 1.9033727,
+        "knots": 4.0,
+        "bends": 3.0,
+        "peakRad": 0.237831,
+        "maxSpeedFraction": 0.1867647
+      },
+      "paired": 594,
+      "sweepfixLower": {
+        "jointRad": 517,
+        "wristMm": 344,
+        "lengthRad": 507,
+        "knots": 522,
+        "bends": 519,
+        "peakRad": 402,
+        "maxSpeedFraction": 488
+      },
+      "trackedLower": {
+        "jointRad": 517,
+        "wristMm": 590,
+        "lengthRad": 429,
+        "knots": 317,
+        "bends": 248,
+        "peakRad": 354,
+        "maxSpeedFraction": 420
+      }
+    },
+    "reduced_contracted": {
+      "attempted": 597,
+      "passed": 594,
+      "mean": {
+        "jointRad": 0.0600305,
+        "wristMm": 41.478518,
+        "lengthRad": 1.8412781,
+        "knots": 4.46633,
+        "bends": 3.53367,
+        "peakRad": 0.2284081,
+        "maxSpeedFraction": 0.1845422
+      },
+      "median": {
+        "jointRad": 0.0559278,
+        "wristMm": 38.3451497,
+        "lengthRad": 1.818177,
+        "knots": 4.0,
+        "bends": 3.0,
+        "peakRad": 0.2137337,
+        "maxSpeedFraction": 0.1716425
+      },
+      "paired": 594,
+      "sweepfixLower": {
+        "jointRad": 471,
+        "wristMm": 290,
+        "lengthRad": 442,
+        "knots": 522,
+        "bends": 519,
+        "peakRad": 368,
+        "maxSpeedFraction": 381
+      },
+      "trackedLower": {
+        "jointRad": 388,
+        "wristMm": 590,
+        "lengthRad": 265,
+        "knots": 317,
+        "bends": 248,
+        "peakRad": 296,
+        "maxSpeedFraction": 332
+      }
+    },
+    "bestJoint": {
+      "attempted": 199,
+      "passed": 199,
+      "mean": {
+        "jointRad": 0.0489856,
+        "wristMm": 38.5925188,
+        "lengthRad": 1.7843449,
+        "knots": 4.2311558,
+        "bends": 3.4623116,
+        "peakRad": 0.1868981,
+        "maxSpeedFraction": 0.1719115
+      },
+      "median": {
+        "jointRad": 0.0461773,
+        "wristMm": 36.6403793,
+        "lengthRad": 1.7711905,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.1661396,
+        "maxSpeedFraction": 0.1647782
+      },
+      "paired": 199,
+      "sweepfixLower": {
+        "jointRad": 131,
+        "wristMm": 73,
+        "lengthRad": 111,
+        "knots": 167,
+        "bends": 167,
+        "peakRad": 84,
+        "maxSpeedFraction": 108
+      },
+      "trackedLower": {
+        "jointRad": 52,
+        "wristMm": 198,
+        "lengthRad": 26,
+        "knots": 100,
+        "bends": 79,
+        "peakRad": 49,
+        "maxSpeedFraction": 83
+      }
+    },
+    "bestWrist": {
+      "attempted": 199,
+      "passed": 199,
+      "mean": {
+        "jointRad": 0.0614371,
+        "wristMm": 33.8426578,
+        "lengthRad": 1.8555635,
+        "knots": 4.8592965,
+        "bends": 3.7788945,
+        "peakRad": 0.2168278,
+        "maxSpeedFraction": 0.1793377
+      },
+      "median": {
+        "jointRad": 0.0568009,
+        "wristMm": 31.0912324,
+        "lengthRad": 1.8358297,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.2063594,
+        "maxSpeedFraction": 0.1652441
+      },
+      "paired": 199,
+      "sweepfixLower": {
+        "jointRad": 157,
+        "wristMm": 24,
+        "lengthRad": 147,
+        "knots": 180,
+        "bends": 180,
+        "peakRad": 106,
+        "maxSpeedFraction": 119
+      },
+      "trackedLower": {
+        "jointRad": 135,
+        "wristMm": 197,
+        "lengthRad": 93,
+        "knots": 118,
+        "bends": 92,
+        "peakRad": 83,
+        "maxSpeedFraction": 105
+      }
+    },
+    "shortest": {
+      "attempted": 199,
+      "passed": 199,
+      "mean": {
+        "jointRad": 0.0500327,
+        "wristMm": 39.1876236,
+        "lengthRad": 1.7794508,
+        "knots": 4.281407,
+        "bends": 3.5226131,
+        "peakRad": 0.1852488,
+        "maxSpeedFraction": 0.1725877
+      },
+      "median": {
+        "jointRad": 0.0462891,
+        "wristMm": 36.2407479,
+        "lengthRad": 1.7625704,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.1655927,
+        "maxSpeedFraction": 0.1672168
+      },
+      "paired": 199,
+      "sweepfixLower": {
+        "jointRad": 134,
+        "wristMm": 81,
+        "lengthRad": 105,
+        "knots": 174,
+        "bends": 173,
+        "peakRad": 77,
+        "maxSpeedFraction": 112
+      },
+      "trackedLower": {
+        "jointRad": 60,
+        "wristMm": 198,
+        "lengthRad": 19,
+        "knots": 103,
+        "bends": 82,
+        "peakRad": 43,
+        "maxSpeedFraction": 98
+      }
+    }
+  },
+  "reserved": {
+    "sweepfix": {
+      "attempted": 49,
+      "passed": 49,
+      "mean": {
+        "jointRad": 0.0495742,
+        "wristMm": 43.8194698,
+        "lengthRad": 1.830535,
+        "knots": 1.0204082,
+        "bends": 1.0204082,
+        "peakRad": 0.2136284,
+        "maxSpeedFraction": 0.1593568
+      },
+      "median": {
+        "jointRad": 0.039763,
+        "wristMm": 35.8650086,
+        "lengthRad": 1.8746706,
+        "knots": 1,
+        "bends": 1,
+        "peakRad": 0.1875,
+        "maxSpeedFraction": 0.1565406
+      }
+    },
+    "tracked": {
+      "attempted": 49,
+      "passed": 49,
+      "mean": {
+        "jointRad": 0.0535362,
+        "wristMm": 23.1197148,
+        "lengthRad": 1.8542186,
+        "knots": 3.0,
+        "bends": 3.0,
+        "peakRad": 0.2219762,
+        "maxSpeedFraction": 0.1642849
+      },
+      "median": {
+        "jointRad": 0.0504078,
+        "wristMm": 20.9371068,
+        "lengthRad": 1.8410944,
+        "knots": 3,
+        "bends": 3,
+        "peakRad": 0.1958688,
+        "maxSpeedFraction": 0.1582011
+      },
+      "paired": 49,
+      "sweepfixLower": {
+        "jointRad": 40,
+        "wristMm": 0,
+        "lengthRad": 42,
+        "knots": 49,
+        "bends": 49,
+        "peakRad": 32,
+        "maxSpeedFraction": 39
+      }
+    },
+    "full_simplified": {
+      "attempted": 147,
+      "passed": 147,
+      "mean": {
+        "jointRad": 0.0950817,
+        "wristMm": 54.7673197,
+        "lengthRad": 2.0912256,
+        "knots": 4.2108844,
+        "bends": 3.3741497,
+        "peakRad": 0.2547902,
+        "maxSpeedFraction": 0.1985125
+      },
+      "median": {
+        "jointRad": 0.0925319,
+        "wristMm": 53.5201723,
+        "lengthRad": 2.1120146,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.2472944,
+        "maxSpeedFraction": 0.1710195
+      },
+      "paired": 147,
+      "sweepfixLower": {
+        "jointRad": 140,
+        "wristMm": 118,
+        "lengthRad": 139,
+        "knots": 123,
+        "bends": 122,
+        "peakRad": 102,
+        "maxSpeedFraction": 116
+      },
+      "trackedLower": {
+        "jointRad": 147,
+        "wristMm": 147,
+        "lengthRad": 143,
+        "knots": 74,
+        "bends": 57,
+        "peakRad": 92,
+        "maxSpeedFraction": 96
+      }
+    },
+    "full_contracted": {
+      "attempted": 147,
+      "passed": 147,
+      "mean": {
+        "jointRad": 0.0598231,
+        "wristMm": 40.6586554,
+        "lengthRad": 1.8538231,
+        "knots": 4.2108844,
+        "bends": 3.3741497,
+        "peakRad": 0.2217403,
+        "maxSpeedFraction": 0.1845574
+      },
+      "median": {
+        "jointRad": 0.0551611,
+        "wristMm": 36.952794,
+        "lengthRad": 1.8541011,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.2126736,
+        "maxSpeedFraction": 0.1606871
+      },
+      "paired": 147,
+      "sweepfixLower": {
+        "jointRad": 119,
+        "wristMm": 79,
+        "lengthRad": 116,
+        "knots": 123,
+        "bends": 122,
+        "peakRad": 91,
+        "maxSpeedFraction": 88
+      },
+      "trackedLower": {
+        "jointRad": 97,
+        "wristMm": 147,
+        "lengthRad": 69,
+        "knots": 74,
+        "bends": 57,
+        "peakRad": 66,
+        "maxSpeedFraction": 72
+      }
+    },
+    "reduced_simplified": {
+      "attempted": 147,
+      "passed": 147,
+      "mean": {
+        "jointRad": 0.0751094,
+        "wristMm": 45.2929227,
+        "lengthRad": 1.9371038,
+        "knots": 4.8435374,
+        "bends": 3.6394558,
+        "peakRad": 0.2514264,
+        "maxSpeedFraction": 0.1980077
+      },
+      "median": {
+        "jointRad": 0.0747641,
+        "wristMm": 41.9545749,
+        "lengthRad": 1.9364316,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.2435748,
+        "maxSpeedFraction": 0.1710195
+      },
+      "paired": 147,
+      "sweepfixLower": {
+        "jointRad": 128,
+        "wristMm": 91,
+        "lengthRad": 126,
+        "knots": 132,
+        "bends": 130,
+        "peakRad": 96,
+        "maxSpeedFraction": 117
+      },
+      "trackedLower": {
+        "jointRad": 122,
+        "wristMm": 147,
+        "lengthRad": 99,
+        "knots": 90,
+        "bends": 68,
+        "peakRad": 86,
+        "maxSpeedFraction": 90
+      }
+    },
+    "reduced_contracted": {
+      "attempted": 147,
+      "passed": 147,
+      "mean": {
+        "jointRad": 0.061263,
+        "wristMm": 42.1937048,
+        "lengthRad": 1.8601511,
+        "knots": 4.8435374,
+        "bends": 3.6394558,
+        "peakRad": 0.229124,
+        "maxSpeedFraction": 0.1867451
+      },
+      "median": {
+        "jointRad": 0.0573724,
+        "wristMm": 39.3596535,
+        "lengthRad": 1.8573313,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.213929,
+        "maxSpeedFraction": 0.1634841
+      },
+      "paired": 147,
+      "sweepfixLower": {
+        "jointRad": 121,
+        "wristMm": 81,
+        "lengthRad": 121,
+        "knots": 132,
+        "bends": 130,
+        "peakRad": 93,
+        "maxSpeedFraction": 93
+      },
+      "trackedLower": {
+        "jointRad": 100,
+        "wristMm": 147,
+        "lengthRad": 71,
+        "knots": 90,
+        "bends": 68,
+        "peakRad": 76,
+        "maxSpeedFraction": 71
+      }
+    },
+    "bestJoint": {
+      "attempted": 49,
+      "passed": 49,
+      "mean": {
+        "jointRad": 0.0483926,
+        "wristMm": 38.2065542,
+        "lengthRad": 1.7976347,
+        "knots": 4.0816327,
+        "bends": 3.3673469,
+        "peakRad": 0.1877043,
+        "maxSpeedFraction": 0.1687192
+      },
+      "median": {
+        "jointRad": 0.0420715,
+        "wristMm": 34.1155203,
+        "lengthRad": 1.7989011,
+        "knots": 3,
+        "bends": 3,
+        "peakRad": 0.1623476,
+        "maxSpeedFraction": 0.1589989
+      },
+      "paired": 49,
+      "sweepfixLower": {
+        "jointRad": 32,
+        "wristMm": 24,
+        "lengthRad": 31,
+        "knots": 36,
+        "bends": 36,
+        "peakRad": 19,
+        "maxSpeedFraction": 30
+      },
+      "trackedLower": {
+        "jointRad": 13,
+        "wristMm": 49,
+        "lengthRad": 4,
+        "knots": 22,
+        "bends": 18,
+        "peakRad": 14,
+        "maxSpeedFraction": 20
+      }
+    },
+    "bestWrist": {
+      "attempted": 49,
+      "passed": 49,
+      "mean": {
+        "jointRad": 0.0613715,
+        "wristMm": 34.5281967,
+        "lengthRad": 1.8675804,
+        "knots": 4.5510204,
+        "bends": 3.2653061,
+        "peakRad": 0.2216347,
+        "maxSpeedFraction": 0.1933633
+      },
+      "median": {
+        "jointRad": 0.051776,
+        "wristMm": 30.6552169,
+        "lengthRad": 1.843839,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.2016354,
+        "maxSpeedFraction": 0.1607442
+      },
+      "paired": 49,
+      "sweepfixLower": {
+        "jointRad": 40,
+        "wristMm": 11,
+        "lengthRad": 37,
+        "knots": 41,
+        "bends": 41,
+        "peakRad": 30,
+        "maxSpeedFraction": 32
+      },
+      "trackedLower": {
+        "jointRad": 30,
+        "wristMm": 49,
+        "lengthRad": 21,
+        "knots": 26,
+        "bends": 19,
+        "peakRad": 20,
+        "maxSpeedFraction": 27
+      }
+    },
+    "shortest": {
+      "attempted": 49,
+      "passed": 49,
+      "mean": {
+        "jointRad": 0.0500711,
+        "wristMm": 40.2150327,
+        "lengthRad": 1.7897524,
+        "knots": 4.4081633,
+        "bends": 3.6734694,
+        "peakRad": 0.1885375,
+        "maxSpeedFraction": 0.1643884
+      },
+      "median": {
+        "jointRad": 0.0450789,
+        "wristMm": 36.6814196,
+        "lengthRad": 1.7989011,
+        "knots": 4,
+        "bends": 3,
+        "peakRad": 0.1661033,
+        "maxSpeedFraction": 0.1634841
+      },
+      "paired": 49,
+      "sweepfixLower": {
+        "jointRad": 33,
+        "wristMm": 27,
+        "lengthRad": 30,
+        "knots": 43,
+        "bends": 43,
+        "peakRad": 20,
+        "maxSpeedFraction": 32
+      },
+      "trackedLower": {
+        "jointRad": 15,
+        "wristMm": 49,
+        "lengthRad": 4,
+        "knots": 26,
+        "bends": 20,
+        "peakRad": 16,
+        "maxSpeedFraction": 22
+      }
+    }
+  }
+}

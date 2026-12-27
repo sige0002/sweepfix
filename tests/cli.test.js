@@ -23,6 +23,15 @@ test("command checks separate verified results from rejected paths", (t) => {
   );
   assert(!existsSync(join(dir, "failed/result.csv")));
   assert.equal(run("demo", "--out", "demo").status, 2);
+  assert.equal(
+    run("demo", "--track", "openarm_left_ee_base_link", "--out", "tracked")
+      .status,
+    0,
+  );
+  assert.equal(run("scan", "tracked/result.csv").status, 0);
+  assert.equal(run("scan", "tracked/result.csv", "--track", "bad").status, 2);
+  assert.equal(run("demo", "--track", "bad", "--out", "bogus").status, 2);
+  assert(!existsSync(join(dir, "bogus")));
   assert.deepEqual(readFileSync(join(dir, "demo/result.csv")), output);
   assert.equal(
     run("repair", "demo/input.csv", "--lock", "typo", "--out", "bogus").status,

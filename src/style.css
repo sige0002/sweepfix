@@ -611,3 +611,44 @@ dialog form {
     font-size: 11px;
   }
 }
+
+#versus {
+  font-size: 12px;
+  padding: 8px 10px;
+  color: var(--green);
+}
+#protocol {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--mid);
+  max-width: 92ch;
+}
+#protocol a {
+  color: var(--green);
+}
+@media (max-width: 740px) {
+  .title {
+    flex-wrap: wrap;
+  }
+  .title .actions {
+    flex-wrap: wrap;
+  }
+  #versus {
+    order: 1;
+  }
+}
+
+@media (max-width: 525px) {
+  .title .actions {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+  }
+  #demo {
+    width: 100%;
+  }
+  #versus {
+    grid-column: 1/-1;
+    justify-self: stretch;
+    padding-block: 5px;
+  }
+}

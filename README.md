@@ -2,11 +2,17 @@
 
 **Turn a short video into a dual-arm robot motion. See where it hits the robot, fix the path and download the joints.**
 
-[**Open the motion studio**](https://sige0002.github.io/sweepfix/) · [Try a 200-pose recording](https://sige0002.github.io/sweepfix/?example=dense) · [Bring a URDF](docs/import.md) · [日本語](docs/ja.md)
+[**Open the motion studio**](https://sige0002.github.io/sweepfix/) · [Compare with OMPL](https://sige0002.github.io/sweepfix/?example=torso&id=30&compare=ompl) · [Try a 200-pose recording](https://sige0002.github.io/sweepfix/?example=dense) · [Bring a URDF](docs/import.md) · [日本語](docs/ja.md)
 
 [![OpenArm wrist crossing the torso on the left and taking a detour on the right. A synchronized timeline plots the two clearances.](docs/preview.gif)](https://sige0002.github.io/sweepfix/?example=torso&id=0)
 
 Both poses in [this CSV](examples/openarm/torso.csv) are clear. Play the motion. At **0.750 s** the left gripper passes through the torso. The modeled capsule gap is **−73.5 mm**. [One extra waypoint](examples/openarm/torso-repaired.csv) brings it to **+30.3 mm** at the same instant. The start, end and duration are identical. Scrub the timeline or select **Focus conflict** to inspect the pair.
+
+### How far does the hand move off course?
+
+Across 248 deliberately selected OpenArm collisions, **Keep knots + fit wrists** reduced mean wrist RMS deviation to **23.43 mm**. Selecting the closest wrist motion from six OMPL RRTConnect searches gave **33.98 mm**. Both cleared all 248 under the same constraints. OMPL produced shorter paths when selected for length. These tests measure kinematics, with no task-success or runtime ranking.
+
+[Compare a typical case](https://sige0002.github.io/sweepfix/?example=torso&id=30&compare=ompl) · [See the biggest loss](https://sige0002.github.io/sweepfix/?example=torso&id=31&compare=ompl) · [Methods, tuning and replay](docs/ompl.md)
 
 ## Try it in the browser
 

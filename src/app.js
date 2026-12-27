@@ -1,3 +1,5 @@
+import { compare, rules, wrists } from "./compare.js";
+import portfolio from "../examples/openarm/ompl.json";
 import { camera } from "./capture.js";
 import { bodyDirections } from "./retarget.js";
 import { compile, nearest, scan } from "./sweep.js";
@@ -54,7 +56,7 @@ function pause() {
   text("play", "▶");
   $("play").setAttribute("aria-label", "Play");
 }
-function choose(type, index = 0) {
+function choose(type, index = 0, versus = active?.match != null) {
   const group = type === "torso" ? cases.torso : cases.cross;
   const n = (index + group.length) % group.length;
   const { q0, q1 } = group[n];
@@ -75,6 +77,7 @@ function choose(type, index = 0) {
     frames,
     name: names[type],
     real: true,
+    benchmark: !!versus && (type === "cross" || type === "torso"),
     serial: n,
     total: group.length,
   });
@@ -107,10 +110,13 @@ function apply(input) {
       "Preview supports up to 2,000 rows, 64 axes and 180 collision shapes. Split larger files first.",
     );
   if (!model.names.length) throw new Error("The model has no moving joints");
-  const opts = options();
+  const opts = input.benchmark ? { ...rules } : options();
   if (!nearest(model, frames[0].q).pair)
     throw new Error("The model has no enabled collision pairs");
-  const method = $("strategy").value;
+  let strategy = input.benchmark ? "track" : $("strategy").value;
+  if (!real && strategy === "track") strategy = "repair";
+  if (strategy === "track") opts.track = wrists;
+  const method = strategy === "track" ? "repair" : strategy;
   const proposal = (method === "repair" ? repair : untangle)(
     model,
     frames,
@@ -126,8 +132,12 @@ function apply(input) {
   const after = result.frames;
   if (after && scan(model, after, opts).status !== "clear")
     throw new Error("Final interval verification failed. No export.");
+  const match = input.benchmark
+    ? compare(model, frames, portfolio[type][serial], after)
+    : null;
   pause();
   active = {
+    match,
     ...input,
     opts,
     method,
@@ -157,6 +167,17 @@ function apply(input) {
       .filter(Boolean)
       .join(" "),
   );
+  $("trackOption").disabled = !real;
+  $("strategy").value = strategy;
+  $("versus").hidden = type !== "torso" && type !== "cross";
+  $("tune").hidden = !!match;
+  $("protocol").hidden = !match;
+  text("versus", match ? "Show original" : "Compare OMPL");
+  text("leftTitle", match ? "OMPL RRTConnect" : "01   Original");
+  text("measure", match ? "Wrist deviation" : "Capsule gap");
+  text("key0", match ? "OMPL" : "Original");
+  text("key1", match ? "SweepFix" : "Result");
+  text("jump", match ? "Focus difference" : "Focus conflict");
   $("auditFile").disabled = false;
   $("demo").value = total ? type : "local";
   $("recording").hidden = type !== "video";
@@ -241,9 +262,41 @@ function apply(input) {
   );
   if (input.tracking) videoMetrics();
   $("poseFile").hidden = !input.tracking;
-  view?.set(model, frames, after, real, type);
-  charts = computePlot();
-  seek(w?.t ?? active.start);
+  if (match) {
+    text("robot", "OpenArm 2.0  /  Planner comparison · 1.5 s");
+    text("rightTitle", "SweepFix");
+    text(
+      "outcome",
+      "Wrist RMS · OMPL " +
+        display(match.rms[0]) +
+        " · SweepFix " +
+        display(match.rms[1]),
+    );
+    text(
+      "detail",
+      "Lower is closer to the original motion. Both wrists, 129 timestamps, same endpoints.",
+    );
+    text("save", "SweepFix CSV ↓");
+  }
+  view?.set(
+    model,
+    match?.other ?? frames,
+    after,
+    real,
+    type,
+    match ? frames : null,
+  );
+  charts = match?.chart ?? computePlot();
+  seek(match?.focus.t ?? w?.t ?? active.start);
+  if (total && /^https?:$/.test(location.protocol)) {
+    try {
+      const params = new URLSearchParams({ example: type, id: String(serial) });
+      if (match) params.set("compare", "ompl");
+      history.replaceState(null, "", "?" + params);
+    } catch {
+      /* The embedded demo may have an opaque origin. */
+    }
+  }
 }
 function forgetClip() {
   if (clipURL) {
@@ -308,18 +361,19 @@ function seek(t) {
   if (!active) return;
   const { model, frames, after, start, end, opts, tracking } = active;
   tick = Math.max(start, Math.min(end, t));
-  const q = interpolate(frames, tick),
+  const q = interpolate(active.match?.other ?? frames, tick),
     u = interpolate(after ?? frames, tick);
   const a = nearest(model, q),
     b = after ? nearest(model, u) : null;
   const pair = a.gap <= opts.margin ? a.pair : null;
   view?.draw(q, u, opts.margin, $("proxy").checked, $("trails").checked, pair);
   [a, b].forEach((d, i) => {
-    text("gap" + i, d ? display(d.gap) : "—");
+    text("gap" + i, d ? (active.match ? "Gap " : "") + display(d.gap) : "—");
     $("gap" + i).classList.toggle("hit", !!d && d.gap <= opts.margin);
     const link = $("pair" + i);
-    const label =
-      d?.gap <= opts.margin
+    const label = active.match
+      ? "Wrist RMS " + display(active.match.rms[i])
+      : d?.gap <= opts.margin
         ? d.pair.map(human).join(" × ")
         : i && d && pair
           ? "Input pair highlighted"
@@ -367,16 +421,18 @@ function drawPlot() {
   c.scale(size, size);
   const x = (t) => ((t - start) / (end - start)) * w,
     y = (g) => ((hi - g) / (hi - lo)) * h;
-  c.fillStyle = "#ce624413";
-  c.fillRect(0, y(opts.margin), w, h);
-  c.lineWidth = 1;
-  c.strokeStyle = "#496075";
-  c.setLineDash([4, 5]);
-  c.beginPath();
-  c.moveTo(0, y(opts.margin));
-  c.lineTo(w, y(opts.margin));
-  c.stroke();
-  c.setLineDash([]);
+  if (!active.match) {
+    c.fillStyle = "#ce624413";
+    c.fillRect(0, y(opts.margin), w, h);
+    c.lineWidth = 1;
+    c.strokeStyle = "#496075";
+    c.setLineDash([4, 5]);
+    c.beginPath();
+    c.moveTo(0, y(opts.margin));
+    c.lineTo(w, y(opts.margin));
+    c.stroke();
+    c.setLineDash([]);
+  }
   sets.forEach((ys, k) => {
     c.lineWidth = 2.5;
     c.strokeStyle = c.fillStyle = k ? "#56e9b3" : "#fa8769";
@@ -384,7 +440,7 @@ function drawPlot() {
     ts.forEach((t, i) => c.lineTo(x(t), y(ys[i])));
     c.stroke();
     const seq = k ? after : frames;
-    if (seq.length < 25)
+    if (!active.match && seq.length < 25)
       for (const { t, q } of seq) {
         c.beginPath();
         c.arc(x(t), y(nearest(active.model, q).gap), 4, 0, Math.PI * 2);
@@ -415,8 +471,9 @@ $("play").onclick = () => {
 };
 $("jump").onclick = () => {
   pause();
-  seek(active.before.witness.t);
-  view?.focus(active.before.witness.points);
+  const focus = active.match?.focus ?? active.before.witness;
+  seek(focus.t);
+  view?.focus(focus.points);
 };
 $("scrub").oninput = () => {
   pause();
@@ -435,6 +492,8 @@ function attempt(fn) {
     reportError(err);
   }
 }
+$("versus").onclick = () =>
+  attempt(() => choose(active.type, number, !active.match));
 $("demo").onchange = () => attempt(() => choose($("demo").value));
 for (const [key, i] of [
   ["next", 1],
@@ -481,6 +540,9 @@ $("auditFile").onclick = () =>
     JSON.stringify(
       {
         method: active.method,
+        comparison: active.match
+          ? { ompl: active.match.other, wristRmsMetres: active.match.rms }
+          : undefined,
         options: active.opts,
         before: active.before,
         result: active.result,
@@ -647,4 +709,5 @@ const selected = initial.get("example");
 choose(
   ["cross", "torso", "dense", "clear"].includes(selected) ? selected : "torso",
   Math.max(0, Math.min(180, parseInt(initial.get("id"), 10) || 0)),
+  initial.get("compare") === "ompl",
 );
