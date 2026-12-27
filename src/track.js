@@ -274,6 +274,12 @@ function error(model, path, points, links) {
 
 export function follow(job, a, b, edits, links) {
   if (edits.length > 2 || job.joints.length > 24) return edits;
+  return followSeed(job, a, b, edits, links);
+}
+
+// The benchmark can also refine longer, already verified OMPL detours.
+// Keep their original knots. Production repairs retain the size guard above.
+export function followSeed(job, a, b, edits, links) {
   let path = [a, ...edits, b];
   const mid = (x, y) => {
     const t = x.t + 0.5 * (y.t - x.t);
@@ -281,7 +287,8 @@ export function follow(job, a, b, edits, links) {
   };
   const start = path;
   const [c, d] = edits;
-  path = d ? [a, c, mid(c, d), d, b] : [a, mid(a, c), c, mid(c, b), b];
+  if (edits.length <= 2)
+    path = d ? [a, c, mid(c, d), d, b] : [a, mid(a, c), c, mid(c, b), b];
   if (path.some(({ t }, i) => i > 0 && !(t > path[i - 1].t))) return edits;
   const points = Array.from({ length: 31 }, (_, i) => {
     const t = a.t + ((b.t - a.t) * (i + 1)) / 32;

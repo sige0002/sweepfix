@@ -332,7 +332,7 @@ function shape(c, assets, paths) {
   throw new Error("Unsupported collision geometry " + type);
 }
 
-function exclusions(spec) {
+function exclusions(spec, checkAdjacent) {
   const up = new Map(spec.joints.map((j) => [j.child, j]));
   function rigid(key) {
     const visited = new Set();
@@ -351,8 +351,8 @@ function exclusions(spec) {
         y = rigid(b);
       if (
         x === y ||
-        rigid(up.get(x)?.parent) === y ||
-        rigid(up.get(y)?.parent) === x
+        (!checkAdjacent &&
+          (rigid(up.get(x)?.parent) === y || rigid(up.get(y)?.parent) === x))
       )
         pairs.push([a, b]);
     }
@@ -360,7 +360,13 @@ function exclusions(spec) {
   return pairs;
 }
 
-export function readURDF(text, assets = new Map()) {
+export function readURDF(
+  text,
+  assets = new Map(),
+  { checkAdjacent = false } = {},
+) {
+  if (typeof checkAdjacent !== "boolean")
+    throw new TypeError("checkAdjacent must be boolean");
   if (
     text.length > 4e6 ||
     /<!\s*(?:DOCTYPE|ENTITY)|\bxacro:|\$\{|\$\(/i.test(text)
@@ -473,14 +479,16 @@ export function readURDF(text, assets = new Map()) {
   }
   if (links.size !== spec.joints.length + 1)
     throw new Error("Expected a connected URDF tree");
-  spec.ignore = exclusions(spec);
+  spec.ignore = exclusions(spec, checkAdjacent);
   const model = compile(spec);
   const middle = spec.joints
     .filter((j) => j.type !== "fixed")
     .map((j) => (j.min == null ? 0 : (j.min + j.max) / 2));
   if (nearest(model, middle).pair == null)
     throw new Error(
-      "No collision pairs remain after excluding rigid groups and direct neighbors.",
+      checkAdjacent
+        ? "No collision pairs remain after excluding rigid groups."
+        : "No collision pairs remain after excluding rigid groups and direct neighbors. Try enabling adjacent checks.",
     );
   return { spec, empty };
 }

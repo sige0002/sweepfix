@@ -10,14 +10,16 @@ Both poses in [this CSV](examples/openarm/torso.csv) are clear. Play the motion.
 
 ### How far does the hand move off course?
 
-Across 248 deliberately selected OpenArm collisions, **Keep knots + fit wrists** reduced mean wrist RMS deviation to **23.43 mm**. Selecting the closest wrist motion from six OMPL RRTConnect searches gave **33.98 mm**. Both cleared all 248 under the same constraints. OMPL produced shorter paths when selected for length. These tests measure kinematics, with no task-success or runtime ranking.
+Across 248 deliberately selected OpenArm collisions, **Keep knots + fit wrists** reduced mean wrist RMS deviation to **23.43 mm**. Selecting the closest wrist motion from six OMPL RRTConnect searches gave **33.98 mm**. Applying the **same wrist optimizer** to those selected OMPL paths changed the ranking. That combination reached **22.41 mm** and SweepFix's own detours had lower error on 106 of 248 inputs. All three cleared the same checks. The combined method can use more knots and search effort.
+
+The point you track matters. Measuring 200 mm along each wrist’s local +Z gave **21.84, 21.94 and 21.20 mm** respectively. This virtual point does not model a tool or establish grasp success. [Reproduce the three-way comparison](docs/ompl.md#shared-wrist-refinement).
 
 [Compare a typical case](https://sige0002.github.io/sweepfix/?example=torso&id=30&compare=ompl) · [See the biggest loss](https://sige0002.github.io/sweepfix/?example=torso&id=31&compare=ompl) · [Methods, tuning and replay](docs/ompl.md)
 
 ## Try it in the browser
 
 - **Copy your movement.** Select **Use video**. Record eight seconds or open a short local clip with both arms and hips visible. Compare the raw fit and the adjusted motion on a 14-axis OpenArm. [How tracking works](docs/video.md)
-- **Inspect a policy rollout.** Select **Load path** and choose a joint CSV, optionally with an expanded URDF and its collision STLs. Inspect the ignored pairs, scrub the motion in 3D and download the proposed CSV and JSON audit. [Supported inputs](docs/import.md)
+- **Inspect a policy rollout.** Select **Load path** and choose a joint CSV, optionally with an expanded URDF and its collision STLs. URDF imports skip adjacent links by default. Select **Check adjacent links** on import to include neighbors across movable joints. Inspect the excluded pairs, scrub the motion in 3D and download the proposed CSV and JSON audit. [Supported inputs](docs/import.md)
 - **Try a failure.** On [the torso example](https://sige0002.github.io/sweepfix/?example=torso&id=0), set **Max change** to `0.01` and recompute. The result export is disabled when the search cannot produce a verified path.
 
 No accounts, ROS installation, motor constants or robot required. Files stay in the browser. Video import fetches a pose model from Google by default. The [local build](docs/video.md#local-model) also works with a local copy.

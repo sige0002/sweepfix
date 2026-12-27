@@ -411,7 +411,12 @@ dialog p {
   margin: 12px 0;
   line-height: 1.6;
 }
-dialog input {
+#pairList {
+  overflow-wrap: anywhere;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+dialog input[type="file"] {
   width: 100%;
 }
 dialog form {

@@ -13,14 +13,16 @@
 ## 自分のデータを使う
 
 - **動画**　**Use video** から 8 秒間録画するか、45 秒以下の動画を選んでください。正面から両手首、肩、腰が写るようにします。OpenArm の両腕に動きを移し、干渉が生じた箇所を時刻を変えずに修正します。初回に姿勢推定モデルを取得します。動画は端末内で処理します。[ローカルでの実行方法](video.md)
-- **関節列**　**Load path** で CSV と必要に応じて展開済み URDF、衝突形状の STL を同時に選びます。時刻は秒、回転は rad、直動は m です。[入力例](import.md)
+- **関節列**　**Load path** で CSV と必要に応じて展開済み URDF、衝突形状の STL を同時に選びます。時刻は秒、回転は rad、直動は m です。URDF では隣接リンクを既定で除外します。可動関節を挟む隣接リンクも調べるには **Check adjacent links** を選びます。接続部の意図的な重なりも検出されます。[入力例と除外設定](import.md)
 - **修正方針**　既存の姿勢をすべて残す場合は **Keep all knots**、記録された姿勢自体が干渉している場合は **Allow pose edits** を選びます。後者は始点と終点も変更できます。[200 点の例](https://sige0002.github.io/sweepfix/?example=dense)
 
 ## どちらの経路が元の手先に近いか
 
 [OMPL と同時再生](https://sige0002.github.io/sweepfix/?example=torso&id=30&compare=ompl)では、左が OMPL RRTConnect の 6 回の探索から手先のずれが最小の案を選んだ結果、右が SweepFix の **Keep knots + fit wrists** です。白線は修正前の手先の経路です。**Focus difference** で差が大きい瞬間を拡大します。
 
-合成 248 軌道で、同じ時刻の元の手先位置からのずれを両腕で測りました。軌道ごとの RMS の平均は OMPL の 33.98 mm に対して SweepFix は 23.43 mm でした。[OMPL が優れた例](https://sige0002.github.io/sweepfix/?example=torso&id=31&compare=ompl)もあります。関節の移動距離を最小にする選び方では OMPL が優位です。[比較条件と再現手順](ompl.md)
+合成 248 軌道で、同じ時刻の元の手先位置からのずれを両腕で測りました。軌道ごとの RMS の平均は OMPL の 33.98 mm に対して SweepFix は 23.43 mm でした。[OMPL が優れた例](https://sige0002.github.io/sweepfix/?example=torso&id=31&compare=ompl)もあります。関節の移動距離を最小にする選び方では OMPL が優位です。
+
+選抜した OMPL 経路にも同じ手首補正を適用すると平均は 22.41 mm となり、順位が逆転しました。併用時は中間点を多く使える場合があります。手首からローカル +Z 方向に 200 mm 離れた仮想点で測ると SweepFix、OMPL、併用の順に 21.84、21.94、21.20 mm です。工具の形状は衝突検査に含めていません。[比較条件と再現手順](ompl.md#shared-wrist-refinement)
 
 ## 何を検証したか
 

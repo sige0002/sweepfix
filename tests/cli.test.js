@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mkdtempSync, rmSync, readFileSync, existsSync } from "node:fs";
+import {
+  mkdtempSync,
+  writeFileSync,
+  rmSync,
+  readFileSync,
+  existsSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -37,4 +43,44 @@ test("command checks separate verified results from rejected paths", (t) => {
     run("repair", "demo/input.csv", "--lock", "typo", "--out", "bogus").status,
     2,
   );
+});
+
+test("adjacent checks expose a sliding link crossing its parent", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sweepfix-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const cli = fileURLToPath(new URL("../bin/sweepfix.js", import.meta.url));
+  const run = (...args) =>
+    spawnSync(process.execPath, [cli, "scan", "path.csv", ...args], {
+      cwd: dir,
+      encoding: "utf8",
+    });
+  const links = ["base", "slider", "other"].map(
+    (name) =>
+      `<link name="${name}"><collision><geometry><sphere radius="0.04"/></geometry></collision></link>`,
+  );
+  const joints = ["slider", "other"].map(
+    (name, i) => `<joint name="${name}_j" type="prismatic">
+  <origin xyz="0 ${i} 0"/><axis xyz="1 0 0"/><parent link="base"/><child link="${name}"/>
+  <limit lower="-1" upper="1" velocity="2" effort="1"/></joint>`,
+  );
+  writeFileSync(
+    join(dir, "robot.urdf"),
+    `<robot name="test">${links.join("")}${joints.join("")}</robot>`,
+  );
+  writeFileSync(join(dir, "path.csv"), "t,slider_j,other_j\n0,-1,0\n2,1,0\n");
+  const model = ["--model", "robot.urdf"];
+  const normal = run(...model);
+  assert.equal(normal.status, 0);
+  assert.deepEqual(JSON.parse(normal.stdout).excludedPairs, [
+    ["base", "slider"],
+    ["base", "other"],
+  ]);
+  const checked = run(...model, "--check-adjacent", "--out", "checked");
+  assert.equal(checked.status, 3);
+  const audit = JSON.parse(readFileSync(join(dir, "checked/audit.json")));
+  assert.deepEqual(audit.excludedPairs, []);
+  assert.deepEqual(audit.before.witness.pair, ["base", "slider"]);
+  assert.equal(audit.before.witness.t, 1);
+  assert.equal(audit.before.witness.gap, -0.08);
+  assert.match(run("--check-adjacent").stderr, /does not apply/);
 });

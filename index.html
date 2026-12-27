@@ -190,6 +190,10 @@
       <details>
         <summary>Model, excluded pairs and limitations</summary>
         <p id="spec"></p>
+        <details id="excluded" hidden>
+          <summary>Show excluded link pairs</summary>
+          <p id="pairList"></p>
+        </details>
         <p>
           All distances use capsule enclosures. The graph samples the paths for
           display. The separate interval test checks linear interpolation in
@@ -224,6 +228,10 @@
       <h2 id="prompt"></h2>
       <p id="instructions"></p>
       <input id="files" type="file" multiple />
+      <label id="adjacentOption" hidden>
+        <input type="checkbox" id="checkAdjacent" />
+        Check adjacent links across movable joints (URDF only)
+      </label>
       <div id="capture" hidden>
         <p>Or record a local clip without audio</p>
         <button id="startCam">Record 8 seconds</button>

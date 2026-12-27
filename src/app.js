@@ -243,6 +243,8 @@ function apply(input) {
         " margin.";
   text("detail", [beforeMsg, explanation].filter(Boolean).join(" · "));
   const exclusions = model.spec.ignore ?? [];
+  $("excluded").hidden = !exclusions.length;
+  text("pairList", exclusions.map((pair) => pair.join(" ↔ ")).join(", "));
   text(
     "spec",
     (real
@@ -544,6 +546,7 @@ $("auditFile").onclick = () =>
           ? { ompl: active.match.other, wristRmsMetres: active.match.rms }
           : undefined,
         options: active.opts,
+        excludedPairs: active.model.spec.ignore ?? [],
         before: active.before,
         result: active.result,
       },
@@ -555,6 +558,8 @@ function ask(kind) {
   pause();
   mode = kind;
   const video = kind === "video";
+  $("adjacentOption").hidden = video;
+  $("checkAdjacent").checked = false;
   $("capture").hidden = !video || location.protocol === "file:";
   $("startCam").disabled = loading;
   text("prompt", video ? "Try your own motion" : "Inspect a joint path");
@@ -568,7 +573,7 @@ function ask(kind) {
     "limits",
     video
       ? "Pose extraction runs in this browser. The model is downloaded from Google unless packaged locally. Video stays on this device. Only shoulder, elbow and wrist movement is used."
-      : "CSV alone uses the current model. Collision shapes only. For URDF imports, rigid groups and immediate neighbors are excluded. Unsupported geometry stops import.",
+      : "CSV alone uses the current model. URDF imports skip rigid groups and, by default, adjacent links. Checking neighbors may flag intentional joint overlaps.",
   );
   const input = $("files");
   input.value = "";
@@ -597,6 +602,9 @@ async function loadPath(list) {
     );
   if (paths.length !== 1 || models.length > 1)
     throw new Error("Choose one CSV and at most one model.");
+  const checkAdjacent = $("checkAdjacent").checked;
+  if (checkAdjacent && !files(".urdf").length)
+    throw new Error("Select a URDF to enable adjacent link checks.");
   let model = active.model,
     real = active.real,
     empty = active.empty;
@@ -616,7 +624,7 @@ async function loadPath(list) {
         if (assets.has(f.name)) throw new Error("Duplicate mesh filename");
         assets.set(f.name, await f.arrayBuffer());
       }
-      const result = readURDF(raw, assets);
+      const result = readURDF(raw, assets, { checkAdjacent });
       model = compile(result.spec);
       empty = result.empty;
     }

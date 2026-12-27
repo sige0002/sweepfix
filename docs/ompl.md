@@ -6,7 +6,7 @@ On the [248 synthetic OpenArm challenges](mesh.md), every SweepFix repair and al
 
 [Replay a typical difference](https://sige0002.github.io/sweepfix/?example=torso&id=30&compare=ompl) · [First OMPL win](https://sige0002.github.io/sweepfix/?example=torso&id=31&compare=ompl) · [Second OMPL win](https://sige0002.github.io/sweepfix/?example=torso&id=162&compare=ompl)
 
-The comparison gives OMPL wrist-aware candidate selection and gives SweepFix a local optimizer that targets the wrist positions directly. RRTConnect does not optimize a continuous wrist objective internally. A dedicated trajectory optimizer could perform differently.
+The comparison gives OMPL wrist-aware candidate selection and gives SweepFix a local optimizer that targets the wrist positions directly. RRTConnect does not optimize a continuous wrist objective internally. [Sharing the wrist optimizer](#shared-wrist-refinement) changes the ranking.
 
 The browser recomputes SweepFix, loads [the selected OMPL paths](../examples/openarm/ompl.json) and checks both again. Switch between arm crossings and torso examples with the menu. White lines trace the original wrists. The number marked **Gap** is the instantaneous minimum capsule gap. The plotted metric is wrist deviation, averaged in squared distance over the two wrists and square-rooted at each instant.
 
@@ -35,6 +35,25 @@ Against full-joint RRTConnect with OMPL shortcuts, the basic SweepFix repair had
 For example, `cross[36]` had 117.66 mm wrist RMS and a 3.216 rad path from SweepFix. Selecting OMPL's lowest-wrist-error path gave 31.53 mm and 1.323 rad. On `cross[20]`, SweepFix reached 15.42 mm against 24.41 mm for that same OMPL selection rule. Indices start at zero.
 
 For the **tracked** repair compared with the lowest wrist RMS from six searches, the average reduction is 31.0%. OMPL had lower wrist RMS on `torso[31]` (80.67 vs 92.81 mm) and `torso[162]` (10.18 vs 12.34 mm). OMPL's shortest-path selection also gave less mean joint travel, and selecting by joint RMS gave smaller joint errors. A wrist target does not define a grasp or a tool orientation.
+
+## Shared wrist refinement
+
+How much of the advantage comes from the postprocessor? Run the [replay script](../tools/ompl-refine.js) after `npm ci` with Node 20 or newer.
+
+```sh
+node tools/ompl-refine.js
+```
+
+The script recomputes SweepFix and replays the saved wrist selection from six RRTConnect searches per input. It passes that selection through the same wrist optimizer, then rechecks all three paths with the browser comparison code. All 248 inputs passed for each method. The script does not rerun OMPL. To regenerate the searches, see [Reproduce](#reproduce).
+
+| Mean per-path RMS over 248 inputs | SweepFix with wrist fit | Saved OMPL selection | OMPL selection + SweepFix wrist fit |
+| --- | ---: | ---: | ---: |
+| Wrist origin | 23.43 mm | 33.98 mm | 22.41 mm |
+| Point 200 mm along each wrist’s local +Z | 21.84 mm | 21.94 mm | 21.20 mm |
+
+For the wrist origin, SweepFix had lower error on 246 paths against the saved selection and 106 against the combined method. With the offset point those counts were 117 and 124. Both metrics use the same 129 timestamps and the original colliding path as the reference. The offset tests sensitivity to wrist rotation. It adds no tool geometry to collision checks.
+
+The combined method keeps all interior knots when there are three or more, up to 14 here. With one or two knots it uses the usual subdivision to three. Production SweepFix skips refinement for more than two inserted knots. The benchmark shares the objective and iteration limits but allows the combined method more variables and six initial searches. These results cannot isolate the quality of the initial planner or rank runtime.
 
 ## How we chose the tracking weights
 

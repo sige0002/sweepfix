@@ -23,6 +23,7 @@ sweepfix retarget directions.json --out DIR [--model model.json --rig rig.json]
 
 Defaults: OpenArm 2.0, --margin-mm 5, --max-delta 0.5, enforce declared speed limits during edits.
 Options: --ignore-speed, --lock JOINT (repeatable). Scan checks geometry only.
+Use --check-adjacent with a URDF to check neighbors across movable joints.
 Use --track LINK (repeatable) on repair or demo to reduce link-origin drift.
 Return 0 for verified output, 3 for a hit, unresolved sweep or unsuccessful repair, 2 for errors.
 Use a fresh output directory. All commands are offline. No hardware control.`;
@@ -42,6 +43,7 @@ function main() {
     options: {
       "margin-mm": { type: "string", default: "5" },
       "max-delta": { type: "string", default: "0.5" },
+      "check-adjacent": { type: "boolean" },
       "ignore-speed": { type: "boolean" },
       track: { type: "string", multiple: true, default: [] },
       lock: { type: "string", multiple: true, default: [] },
@@ -81,7 +83,7 @@ function main() {
   if (
     (cmd === "demo" && v.model) ||
     (v.rig && cmd !== "retarget") ||
-    (v.stl.length && !v.model?.endsWith(".urdf"))
+    ((v.stl.length || v["check-adjacent"]) && !v.model?.endsWith(".urdf"))
   )
     throw new Error("Option does not apply to this command");
   if (v.track.length) {
@@ -107,7 +109,9 @@ function main() {
         ),
       );
     }
-    spec = readURDF(read(v.model), stls).spec;
+    spec = readURDF(read(v.model), stls, {
+      checkAdjacent: v["check-adjacent"],
+    }).spec;
   } else spec = v.model ? JSON.parse(read(v.model)) : asset("model.json");
   const model = compile(spec);
   const geometry = new Set(spec.bodies.map((b) => b.link));
@@ -143,6 +147,7 @@ function main() {
     model: spec.name,
     options: opts,
     missing,
+    excludedPairs: spec.ignore ?? [],
     before,
   };
   let ok = before.status === "clear",
@@ -177,6 +182,7 @@ function main() {
   console.log(
     JSON.stringify({
       input: before.status,
+      excludedPairs: v.model?.endsWith(".urdf") ? spec.ignore : undefined,
       firstWitness: before.witness?.pair,
       output: result?.status,
       reason: result?.reason,

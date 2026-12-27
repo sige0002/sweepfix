@@ -36,4 +36,14 @@ t,slide,turn
 - **Geometry.** Only `collision` elements contribute. Spheres, boxes, cylinders, capsules and STL meshes become capsule enclosures. Visual meshes have no effect. Each referenced STL must have a unique filename across distinct paths. Repeated use of the same path is fine. Paths are matched to local files by filename, with case preserved. Set `scale="0.001 0.001 0.001"` on the mesh for vertices in millimetres.
 - **STL.** Use binary STL with the exact declared triangle count, or ASCII STL with one record per line, complete facet normals, three vertices per loop and matching solid labels when supplied. Check the file and its scale even after parsing succeeds.
 
-Rigid groups and immediate neighbors are excluded during URDF import. Links without collision geometry cannot contribute contacts. Review the exported model JSON for the exact capsules and excluded pairs. A clear result covers only the tested joint interpolation and enabled capsule pairs. It does not assess obstacles, dynamics or controller behavior. Use the CSV for offline review.
+## Check adjacent links
+
+By default, URDF import excludes links in the same rigid group and groups separated by one movable joint. This avoids reporting intentional overlap at a joint, but a sliding link can pass through its parent without a warning. Links without collision geometry cannot contribute contacts.
+
+- In **Load path**, select **Check adjacent links across movable joints** and include the URDF with your CSV. Expand **Model, excluded pairs and limitations** to see any exclusions. Importing a CSV alone reuses the current model and its exclusions.
+- From the CLI, run `node bin/sweepfix.js scan path.csv --model robot.urdf --check-adjacent`. For a URDF, the summary lists `excludedPairs`. Compare with the default scan to identify newly reported contacts.
+- In JavaScript, use `readURDF(xml, assets, { checkAdjacent: true })`. Pass `undefined` for assets if no STL files are needed.
+
+Links within a rigid group stay excluded. To enable individual pairs, export **Model JSON**, remove only those pairs from `ignore`, then load the edited JSON with the CSV. Check the exact capsules and pairs before interpreting a result.
+
+A clear result covers only the tested joint interpolation and enabled capsule pairs. It does not assess obstacles, dynamics or controller behavior. Use the CSV for offline review.

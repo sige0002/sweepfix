@@ -143,6 +143,12 @@ test("fixed groups and immediate neighbors are excluded while sibling links stil
     );
   const { spec } = readURDF(xml);
   assert.equal(spec.ignore.length, 5);
+  const adjacent = readURDF(xml, undefined, { checkAdjacent: true });
+  assert.deepEqual(adjacent.spec.ignore, [["mount", "root"]]);
+  assert.throws(
+    () => readURDF(xml, undefined, { checkAdjacent: "false" }),
+    /boolean/,
+  );
   assert.deepEqual(nearest(compile(spec), [0, 0]).pair, ["left", "right"]);
   const onlyOne = robot()
     .replace("<collision>", "<visual>")
