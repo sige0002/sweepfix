@@ -85,10 +85,10 @@ Use the [mesh environment and pinned OpenArm checkout](mesh.md#reproduction) to 
 
 ```sh
 node tools/track-paths.js > tracked.jsonl
-python tools/ompl_verify.py openarm_description-1717c4fa8948cb8156fb1eea48307f5634a269e2 tracked.jsonl best.jsonl --mesh-samples 129
+python tools/ompl_verify.py openarm_description-1717c4fa8948cb8156fb1eea48307f5634a269e2 tracked.jsonl best.jsonl --mesh-samples 1025
 ```
 
-At 129 samples per path, the independent wrist RMS means agree to 0.01 mm. Increasing to 1,025 samples gives 23.51 mm for SweepFix and 34.09 mm for the OMPL selection. The 129-pose grid also found zero mesh distances at or below 5 mm among 31,992 poses per method. Sampling still leaves unsampled times. The triangle test uses the same excluded pairs and fixed fingers as the original model.
+At 129 samples per path, the independent wrist RMS means agree to 0.01 mm. Increasing to 1,025 samples gives 23.51 mm for SweepFix and 34.09 mm for the OMPL selection. Both the [129-pose grid](ompl-mesh-129.json) and the [1,025-pose grid](ompl-mesh.json) found zero mesh distances at or below 5 mm. The denser grid covers 254,200 poses per method. The worst per-path wrist RMS at 129 times was 92.81 mm for the tracked repair and 82.46 mm for the wrist-selected OMPL paths. Sampling still leaves unsampled times. The triangle test uses the same excluded pairs and fixed fingers as the original model.
 
 ## Limits
 

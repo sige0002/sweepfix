@@ -1,0 +1,115 @@
+{
+  "model": {
+    "upstreamRevision": "1717c4fa8948cb8156fb1eea48307f5634a269e2",
+    "assetsSha256": "14cc5061922133143ecbba2cb5d1ac4af654f839ca89525cf8d91dd9f8c41f4d",
+    "distinctStls": 16,
+    "meshInstances": 26,
+    "mirroredInstances": 8,
+    "triangles": 24648,
+    "minVertexSlackMeters": 1.94462e-07,
+    "checkedPairs": 229,
+    "ignoredLinkPairs": 51
+  },
+  "all": {
+    "wristRmsMm129": {
+      "paths": 248,
+      "trackedMean": 23.43339796,
+      "omplMean": 33.97810699,
+      "trackedLower": 246,
+      "omplLower": 2,
+      "maxTracked": 92.81248183,
+      "maxOmpl": 82.46464652
+    },
+    "wristRmsMm1025": {
+      "paths": 248,
+      "trackedMean": 23.51315189,
+      "omplMean": 34.09393439,
+      "trackedLower": 246,
+      "omplLower": 2,
+      "maxTracked": 93.1325142,
+      "maxOmpl": 82.74696064
+    },
+    "mesh": {
+      "samplesPerPath": 129,
+      "samplesPerMethod": 31992,
+      "tracked": {
+        "contacts": 0,
+        "within5mm": 0,
+        "pathsWithin5mm": 0
+      },
+      "ompl": {
+        "contacts": 0,
+        "within5mm": 0,
+        "pathsWithin5mm": 0
+      }
+    }
+  },
+  "development": {
+    "wristRmsMm129": {
+      "paths": 199,
+      "trackedMean": 23.51063654,
+      "omplMean": 33.84265777,
+      "trackedLower": 197,
+      "omplLower": 2,
+      "maxTracked": 92.81248183,
+      "maxOmpl": 82.46464652
+    },
+    "wristRmsMm1025": {
+      "paths": 199,
+      "trackedMean": 23.59070945,
+      "omplMean": 33.95814086,
+      "trackedLower": 197,
+      "omplLower": 2,
+      "maxTracked": 93.1325142,
+      "maxOmpl": 82.74696064
+    },
+    "mesh": {
+      "samplesPerPath": 129,
+      "samplesPerMethod": 25671,
+      "tracked": {
+        "contacts": 0,
+        "within5mm": 0,
+        "pathsWithin5mm": 0
+      },
+      "ompl": {
+        "contacts": 0,
+        "within5mm": 0,
+        "pathsWithin5mm": 0
+      }
+    }
+  },
+  "reserved": {
+    "wristRmsMm129": {
+      "paths": 49,
+      "trackedMean": 23.11971476,
+      "omplMean": 34.52819667,
+      "trackedLower": 49,
+      "omplLower": 0,
+      "maxTracked": 57.76377382,
+      "maxOmpl": 64.55666963
+    },
+    "wristRmsMm1025": {
+      "paths": 49,
+      "trackedMean": 23.19817322,
+      "omplMean": 34.64542238,
+      "trackedLower": 49,
+      "omplLower": 0,
+      "maxTracked": 57.95831302,
+      "maxOmpl": 64.77680199
+    },
+    "mesh": {
+      "samplesPerPath": 129,
+      "samplesPerMethod": 6321,
+      "tracked": {
+        "contacts": 0,
+        "within5mm": 0,
+        "pathsWithin5mm": 0
+      },
+      "ompl": {
+        "contacts": 0,
+        "within5mm": 0,
+        "pathsWithin5mm": 0
+      }
+    }
+  }
+}
